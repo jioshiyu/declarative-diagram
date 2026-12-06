@@ -67,6 +67,26 @@ class PaginationTest(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
             self.assertEqual(len(json.loads(p.stdout)["data"]["pages"]), 5)
 
+    def test_page_route_multi_edges_are_audited(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = run("render", str(D / "flow-page-route-multi.yaml"),
+                    "--page-height", "230", "--page-route", "--out-dir", td, "--json")
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            route = json.loads(p.stdout)["data"]["page_route"]
+            self.assertTrue(route["applied"])
+            self.assertTrue(route["audit"]["ok"])
+            self.assertEqual(route["audit"]["route_overlaps"], 0)
+            self.assertEqual(route["audit"]["route_crossings"], 0)
+
+    def test_page_route_fallback_is_visible(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = run("render", str(D / "flow-lanes-lr.yaml"), "--page-width", "500",
+                    "--page-route", "--out-dir", td, "--json")
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            payload = json.loads(p.stdout)
+            self.assertFalse(payload["data"]["page_route"]["applied"])
+            self.assertIn("W_PAGE_ROUTE_FALLBACK", " ".join(payload["warnings"]))
+
     def test_failed_check_writes_no_pages(self):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "pages"

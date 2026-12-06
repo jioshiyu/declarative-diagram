@@ -201,9 +201,19 @@ def cmd_render(args) -> int:
     payload = {"schema": SCHEMA, "ok": True, "command": "render",
                "data": {"check": check, "pages": pages,
                         "page_route": res.get("page_route")},
-               "errors": [], "warnings": check.get("warnings") or []}
+               "errors": [], "warnings": _page_warnings(res, args)}
     _emit(payload, args.json, f"OK {out_dir}  {len(pages)} pages")
     return EXIT_OK
+
+
+def _page_warnings(res: dict, args) -> list[str]:
+    warnings = list((res.get("check") or {}).get("warnings") or [])
+    route = res.get("page_route") or {}
+    if args.page_route and route.get("requested") and not route.get("applied"):
+        warnings.append(f"W_PAGE_ROUTE_FALLBACK(reason={route.get('reason') or 'unknown'})")
+    if route.get("audit") and not route["audit"].get("ok"):
+        warnings.append("W_PAGE_ROUTE_AUDIT")
+    return warnings
 
 
 def cmd_scene(args) -> int:
