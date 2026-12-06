@@ -95,6 +95,10 @@ npm install
 ddiag doctor
 ```
 
+The `examples/` directory belongs to the repository, not to the Python wheel.
+If you installed from PyPI and want the examples, clone the repository or use
+the self-contained YAML in `trials/first-flow.yaml`.
+
 `ddiag doctor` verifies Node, elkjs, fonts and the temporary directory. If
 `elkjs` lives somewhere else:
 

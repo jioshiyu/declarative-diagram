@@ -43,6 +43,9 @@ $env:DDIAG_ELK_HOME = "$PWD"
 ddiag doctor
 ```
 
+> `examples/` 属于仓库，不包含在 PyPI wheel 里。从 PyPI 安装后想跑示例，请
+> clone 仓库，或使用 `trials/first-flow.yaml` 里的自包含 YAML。
+
 ## 快速开始
 
 ```bash
