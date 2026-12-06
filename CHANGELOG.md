@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented here.
 
+## [0.1.1] - 2026-12-06
+
+### Added
+
+- `ddiag doctor` now returns `next_actions` when Node.js or elkjs is missing.
+- README documents installing `elkjs` outside a checkout for PyPI users.
+
+### Fixed
+
+- PyPI onboarding no longer silently fails on a missing `elkjs`; setup commands
+  are printed by `doctor`.
+
+### CI
+
+- The package job smoke-installs the built wheel in a fresh venv.
+
 ## [0.1.0] - 2026-12-06
 
 First standalone public packaging of the declarative diagram engine.

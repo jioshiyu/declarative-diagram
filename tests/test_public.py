@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 from support import EXAMPLES, FIXTURES, run, run_json
 
+from diagram_kit import __version__
 from diagram_kit.cli import cmd_doctor
 
 FLOW = str(EXAMPLES / "basic" / "flow.yaml")
@@ -23,7 +24,7 @@ class CliTest(unittest.TestCase):
     def test_version(self):
         p = run("--version")
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertIn("0.1.0", p.stdout)
+        self.assertIn(__version__, p.stdout)
 
     def test_doctor(self):
         rc, payload = run_json("doctor")
