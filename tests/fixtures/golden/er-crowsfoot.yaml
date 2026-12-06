@@ -1,0 +1,21 @@
+schema: diagram/v1
+kind: er
+notation: crowsfoot
+title: Orders
+direction: LR
+nodes:
+  - id: customer
+    kind: entity
+    label: customer
+    attributes:
+      - {name: id, key: true}
+      - {name: name}
+  - id: order
+    kind: entity
+    label: "order"
+    attributes:
+      - {name: id, key: true}
+      - {name: customer_id}
+edges:
+  - {id: r1, from: {node: customer}, to: {node: order}, kind: participation,
+     cardinality: {from: "1", to: "N"}}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="484" viewBox="0 0 208 484">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#444"/></marker></defs>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14">
+<polyline data-edge="e1" points="106.7,84.0 106.7,148.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#arrow)"/>
+<polyline data-edge="e2" points="86.7,200.0 86.7,264.0" fill="none" stroke="#333" stroke-width="1.2"/>
+<polyline data-edge="e3" points="110.0,348.0 110.0,412.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text data-edge-label="e3" x="117.0" y="380.0" text-anchor="start" font-size="11" fill="#555">no</text>
+<polyline data-edge="e4" points="133.3,264.0 133.3,220.0 126.7,220.0 126.7,200.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text data-edge-label="e4" x="140.3" y="242.0" text-anchor="start" font-size="11" fill="#555">yes</text>
+<ellipse data-node="start" cx="106.7" cy="62.0" rx="45.0" ry="22.0" fill="#eef6ff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text data-label="start" x="106.7" y="62.0" text-anchor="middle" dominant-baseline="middle" fill="#111">Start</text>
+<rect data-node="work" x="46.7" y="148.0" width="120.0" height="52.0" fill="#ffffff" stroke="#333" stroke-width="1.4"/>
+<text data-label="work" x="106.7" y="174.0" text-anchor="middle" dominant-baseline="middle" fill="#111">Work</text>
+<polygon data-node="check" points="110.0,264.0 180.0,306.0 110.0,348.0 40.0,306.0" fill="#fff4e5" stroke="#9a5b13" stroke-width="1.4"/>
+<line data-port-bridge="e2" data-port-end="to" data-decoration="1" x1="86.7" y1="264.0" x2="86.7" y2="278.0" stroke="#333" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line data-port-bridge="e4" data-port-end="from" data-decoration="1" x1="133.3" y1="278.0" x2="133.3" y2="264.0" stroke="#333" stroke-width="1.2"/>
+<text data-label="check" x="110.0" y="306.0" text-anchor="middle" dominant-baseline="middle" fill="#111">Again?</text>
+<ellipse data-node="end" cx="110.0" cy="434.0" rx="45.0" ry="22.0" fill="#eef6ff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text data-label="end" x="110.0" y="434.0" text-anchor="middle" dominant-baseline="middle" fill="#111">End</text>
+</g>
+</svg>

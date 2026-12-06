@@ -16,5 +16,6 @@ package-lock.json.bak
 *.svg
 !docs/**/*.svg
 !examples/**/*.svg
+!tests/golden/**/*.svg
 .DS_Store
 Thumbs.db

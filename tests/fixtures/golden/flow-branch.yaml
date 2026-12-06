@@ -1,0 +1,16 @@
+schema: diagram/v1
+kind: flowchart
+title: Branch
+direction: TB
+nodes:
+  - {id: start, kind: start, label: Start}
+  - {id: check, kind: decision, label: "OK?"}
+  - {id: yes, kind: process, label: Accept}
+  - {id: no, kind: process, label: Reject}
+  - {id: end, kind: end, label: Done}
+edges:
+  - {id: e1, from: {node: start}, to: {node: check}}
+  - {id: e2, from: {node: check}, to: {node: yes}, label: "yes"}
+  - {id: e3, from: {node: check}, to: {node: no}, label: "no"}
+  - {id: e4, from: {node: yes}, to: {node: end}}
+  - {id: e5, from: {node: no}, to: {node: end}}

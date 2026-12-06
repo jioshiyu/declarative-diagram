@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="348" height="484" viewBox="0 0 348 484">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#444"/></marker></defs>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14">
+<polyline data-edge="e1" points="123.3,84.0 123.3,148.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#arrow)"/>
+<polyline data-edge="e2" points="100.0,232.0 100.0,296.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text data-edge-label="e2" x="107.0" y="264.0" text-anchor="start" font-size="11" fill="#555">yes</text>
+<polyline data-edge="e3" points="146.7,232.0 146.7,252.0 260.0,252.0 260.0,296.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text data-edge-label="e3" x="153.7" y="242.0" text-anchor="start" font-size="11" fill="#555">no</text>
+<polyline data-edge="e4" points="100.0,348.0 100.0,412.0" fill="none" stroke="#333" stroke-width="1.2"/>
+<polyline data-edge="e5" points="260.0,348.0 260.0,368.0 130.0,368.0 130.0,412.0" fill="none" stroke="#333" stroke-width="1.2"/>
+<ellipse data-node="start" cx="123.3" cy="62.0" rx="45.0" ry="22.0" fill="#eef6ff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text data-label="start" x="123.3" y="62.0" text-anchor="middle" dominant-baseline="middle" fill="#111">Start</text>
+<polygon data-node="check" points="123.3,148.0 193.3,190.0 123.3,232.0 53.3,190.0" fill="#fff4e5" stroke="#9a5b13" stroke-width="1.4"/>
+<line data-port-bridge="e2" data-port-end="from" data-decoration="1" x1="100.0" y1="218.0" x2="100.0" y2="232.0" stroke="#333" stroke-width="1.2"/>
+<line data-port-bridge="e3" data-port-end="from" data-decoration="1" x1="146.7" y1="218.0" x2="146.7" y2="232.0" stroke="#333" stroke-width="1.2"/>
+<text data-label="check" x="123.3" y="190.0" text-anchor="middle" dominant-baseline="middle" fill="#111">OK?</text>
+<rect data-node="True" x="40.0" y="296.0" width="120.0" height="52.0" fill="#ffffff" stroke="#333" stroke-width="1.4"/>
+<text data-label="True" x="100.0" y="322.0" text-anchor="middle" dominant-baseline="middle" fill="#111">Accept</text>
+<rect data-node="False" x="200.0" y="296.0" width="120.0" height="52.0" fill="#ffffff" stroke="#333" stroke-width="1.4"/>
+<text data-label="False" x="260.0" y="322.0" text-anchor="middle" dominant-baseline="middle" fill="#111">Reject</text>
+<ellipse data-node="end" cx="115.0" cy="434.0" rx="45.0" ry="22.0" fill="#eef6ff" stroke="#2f5d8a" stroke-width="1.4"/>
+<line data-port-bridge="e4" data-port-end="to" data-decoration="1" x1="100.0" y1="412.0" x2="100.0" y2="413.3" stroke="#333" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line data-port-bridge="e5" data-port-end="to" data-decoration="1" x1="130.0" y1="412.0" x2="130.0" y2="413.3" stroke="#333" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text data-label="end" x="115.0" y="434.0" text-anchor="middle" dominant-baseline="middle" fill="#111">Done</text>
+</g>
+</svg>

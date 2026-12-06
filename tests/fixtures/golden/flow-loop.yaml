@@ -1,0 +1,14 @@
+schema: diagram/v1
+kind: flowchart
+title: Loop
+direction: TB
+nodes:
+  - {id: start, kind: start, label: Start}
+  - {id: work, kind: process, label: Work}
+  - {id: check, kind: decision, label: "Again?"}
+  - {id: end, kind: end, label: End}
+edges:
+  - {id: e1, from: {node: start}, to: {node: work}}
+  - {id: e2, from: {node: work}, to: {node: check}}
+  - {id: e3, from: {node: check}, to: {node: end}, label: "no"}
+  - {id: e4, from: {node: check}, to: {node: work}, label: "yes"}
