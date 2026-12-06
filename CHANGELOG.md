@@ -19,4 +19,5 @@ First standalone public packaging of the declarative diagram engine.
 - Chen and Crow's Foot ER notations.
 - Vertical/horizontal pagination and optional off-page connectors.
 - `ddiag` CLI: `doctor`, `check`, `render`, `scene`, `batch`.
-- Public test suite with examples and fixtures.
+- Public test suite with examples, 119-fixture manifest and byte-level SVG goldens.
+- Linux/Windows CI on Python 3.11 and 3.12; tag-driven PyPI release workflow.
