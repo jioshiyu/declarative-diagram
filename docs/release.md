@@ -61,9 +61,9 @@ Check that the wheel contains:
 ## Tag and publish
 
 ```bash
-git tag -a v0.1.0 -m "declarative-diagram 0.1.0"
+git tag -a v0.1.0a0 -m "declarative-diagram 0.1.0a0"
 git push origin main
-git push origin v0.1.0
+git push origin v0.1.0a0
 ```
 
 The tag starts `.github/workflows/release.yml`; the `publish` job uses
@@ -71,7 +71,7 @@ The tag starts `.github/workflows/release.yml`; the `publish` job uses
 
 ## After publishing
 
-- Verify `pip install declarative-diagram==0.1.0` in a clean environment.
+- Verify `pip install declarative-diagram==0.1.0a0` in a clean environment.
 - Run `ddiag doctor` and `ddiag render examples/basic/flow.yaml`.
 - Create a GitHub release with the wheel and sdist attached.
 - Do not reuse a version number; bump before retrying a failed upload.
