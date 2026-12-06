@@ -1,0 +1,11 @@
+schema: diagram/v1
+kind: flowchart
+title: First diagram
+direction: TB
+nodes:
+  - {id: start, kind: start, label: Start}
+  - {id: process, kind: process, label: Process}
+  - {id: end, kind: end, label: End}
+edges:
+  - {id: e1, from: {node: start}, to: {node: process}}
+  - {id: e2, from: {node: process}, to: {node: end}}

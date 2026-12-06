@@ -34,8 +34,35 @@ Stop here and write down the exact output if `doctor` does not pass.
 
 ## Task 1: install and render
 
-1. Render `examples/basic/flow.yaml` to an SVG.
-2. Open the SVG and confirm there is a start, a decision and an end.
+1. Install the package from PyPI.
+2. Make `ddiag doctor` pass.
+3. Create `first-flow.yaml` with exactly this content:
+
+```yaml
+schema: diagram/v1
+kind: flowchart
+title: First diagram
+direction: TB
+nodes:
+  - {id: start, kind: start, label: Start}
+  - {id: process, kind: process, label: Process}
+  - {id: end, kind: end, label: End}
+edges:
+  - {id: e1, from: {node: start}, to: {node: process}}
+  - {id: e2, from: {node: process}, to: {node: end}}
+```
+
+4. Run:
+
+```bash
+ddiag check first-flow.yaml
+ddiag render first-flow.yaml --out first-flow.svg
+```
+
+5. Open the SVG and confirm it contains a start, one process and an end.
+
+This task is self-contained. A PyPI install does **not** include the `examples/`
+directory, so do not try to render `examples/...`.
 
 ## Task 2: flowchart
 
