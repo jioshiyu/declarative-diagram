@@ -48,6 +48,9 @@ python -m ruff check src tests
 python -m pip wheel . --no-deps -w dist
 ```
 
+Byte-level SVG goldens are pinned to Windows FreeType. Linux runs the same
+suite but skips the strict golden comparison.
+
 Check that the wheel contains:
 
 - `diagram_kit/elk_runner.js`

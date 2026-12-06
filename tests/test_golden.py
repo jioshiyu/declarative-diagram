@@ -6,6 +6,7 @@ intentionally byte-for-byte.
 """
 from __future__ import annotations
 
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,6 +20,8 @@ MODELS = ["flow-linear", "flow-branch", "flow-groups", "flow-loop",
 
 
 class GoldenTest(unittest.TestCase):
+    @unittest.skipUnless(sys.platform == "win32",
+                         "byte goldens use the Windows FreeType reference; see docs/release.md")
     def setUp(self):
         self.assertTrue(FONT.is_file(), f"missing pinned font: {FONT}")
 
