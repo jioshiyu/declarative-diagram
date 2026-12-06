@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented here.
 
+## [0.1.2] - 2026-12-06
+
+### Docs
+
+- README gallery with absolute PNG images, so the PyPI page renders it.
+- Architecture and FAQ documents.
+- Code of Conduct, Security policy, issue templates, PR template and Dependabot.
+
 ## [0.1.1] - 2026-12-06
 
 ### Added
