@@ -158,7 +158,7 @@ def _fetch_url(url: str, timeout: float,
         hit = _URL_CACHE.get(url)
     if hit and now - hit[0] <= _URL_TTL:
         return hit[1]
-    req = urllib.request.Request(url, headers={"User-Agent": "workbench-diagram/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "declarative-diagram/0.1"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             final = resp.geturl()

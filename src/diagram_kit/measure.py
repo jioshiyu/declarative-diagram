@@ -46,7 +46,7 @@ def default_font() -> str | None:
     Windows, macOS and common Linux distributions; if none exists the caller
     falls back to a heuristic width table and records a warning.
     """
-    env = os.environ.get("DDIAG_FONT") or os.environ.get("WB_DIAGRAM_FONT")
+    env = os.environ.get("DDIAG_FONT")
     if env and Path(env).exists():
         return env
     candidates: list[Path] = []

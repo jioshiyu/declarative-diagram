@@ -24,8 +24,8 @@ SIDE_TO_ELK = {
 
 
 def find_node() -> str | None:
-    """Locate node; DDIAG_NODE wins, WB_NODE kept for migration."""
-    env = os.environ.get("DDIAG_NODE") or os.environ.get("WB_NODE")
+    """Locate the Node.js executable."""
+    env = os.environ.get("DDIAG_NODE")
     if env and Path(env).exists():
         return env
     return shutil.which("node")
@@ -40,14 +40,14 @@ def find_elkjs() -> str | None:
     """Locate the elkjs package directory.
 
     Resolution order:
-    1. DDIAG_ELKJS (WB_ELKJS accepted for migration)
+    1. DDIAG_ELKJS
     2. DDIAG_ELK_HOME: either the package or its node_modules parent
     3. <repo>/node_modules/elkjs (local `npm install`)
     4. <cwd>/node_modules/elkjs
     5. ~/.cache/declarative-diagram/node_modules/elkjs
     """
     candidates: list[Path] = []
-    env = os.environ.get("DDIAG_ELKJS") or os.environ.get("WB_ELKJS")
+    env = os.environ.get("DDIAG_ELKJS")
     if env:
         candidates.append(Path(env).expanduser())
     home = os.environ.get("DDIAG_ELK_HOME")
@@ -676,7 +676,6 @@ def _run_engine(graph: dict) -> tuple[dict, str, str]:
                        encoding="utf-8", newline="\n")
         env = os.environ.copy()
         env["DDIAG_ELKJS"] = str(elkjs)
-        env["WB_ELKJS"] = str(elkjs)
         runner = Path(__file__).with_name("elk_runner.js")
         with open(outlog, "wb") as out, open(errlog, "wb") as err:
             try:
