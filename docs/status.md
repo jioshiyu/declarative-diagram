@@ -36,7 +36,7 @@ It is not a drawing canvas.
 
 ## Verification
 
-- Public suite: 61 tests / 171 subtests.
+- Public suite: 62 tests / 171 subtests.
 - CI: Linux and Windows, Python 3.11 and 3.12, plus a package build/twine check; all five jobs green.
 - Byte-level SVG goldens run on the Windows FreeType reference; Linux skips the
   strict comparison because of a sub-pixel ER ellipse difference.
