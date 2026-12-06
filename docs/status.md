@@ -1,6 +1,6 @@
 # Status and scope
 
-`declarative-diagram` 0.1.0 is an alpha. The goal is narrow: produce a
+`declarative-diagram` 0.1.0a0 is an alpha. The goal is narrow: produce a
 **correct, deterministic, editable-afterward** diagram from a logical model.
 It is not a drawing canvas.
 
@@ -30,6 +30,14 @@ It is not a drawing canvas.
   count and can fail the gate; it cannot always make the count zero.
 - Full semantic pagination: cross-page routing is an opt-in, and some complex
   page boundaries deliberately fall back to clipping with a warning.
+
+## Verification
+
+- Public suite: 55 tests / 155 subtests.
+- CI: Linux and Windows, Python 3.11 and 3.12; all four jobs green.
+- Byte-level SVG goldens run on the Windows FreeType reference; Linux skips the
+  strict comparison because of a sub-pixel ER ellipse difference.
+- 119 YAML fixtures are declared in `tests/fixtures/diagram/MANIFEST.yaml`.
 
 ## Compatibility
 
