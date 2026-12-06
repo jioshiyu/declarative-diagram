@@ -137,7 +137,8 @@ class RenderTest(unittest.TestCase):
             payload = json.loads(p.stdout)
             self.assertTrue(payload["ok"])
             self.assertEqual(payload["data"]["summary"]["failed"], 0)
-            self.assertEqual(payload["data"]["summary"]["outputs"], 3)
+            self.assertEqual(payload["data"]["summary"]["outputs"],
+                             len(list(Path(EXAMPLES).rglob("*.yaml"))))
             self.assertTrue((Path(td) / "basic" / "flow.svg").is_file())
 
 
