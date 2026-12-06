@@ -174,6 +174,8 @@ regressions are checked through the IR, the scene model and the rendered SVG.
 - [Python API](docs/api.md): `check_path`, `render_path`, `scene_path`,
   `render_pages_path`.
 - [Status and scope](docs/status.md): what is supported and what is not.
+- [Error reference](docs/errors.md): `MODEL_*`, `ROUTE_*`, `LABEL_*` and warnings.
+- [Release checklist](docs/release.md): tag-driven PyPI release and trusted publishing.
 - [Roadmap](ROADMAP.md): 0.1 through 1.0, and explicit non-goals.
 - [Contributing](CONTRIBUTING.md): test-first slices and design rules.
 
