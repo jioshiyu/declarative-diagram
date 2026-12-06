@@ -1,0 +1,36 @@
+name: Feature request
+description: A diagram pattern that cannot be expressed or is unreadable
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The project is model-first and deliberately excludes a drag editor and
+        Visio/draw.io import. Please describe the diagram pattern, not a UI
+        mockup.
+  - type: textarea
+    id: pattern
+    attributes:
+      label: Diagram pattern
+      description: What are the nodes, relationships and rules?
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current behavior
+      description: What did you try? Include the command and violations.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should the engine decide automatically?
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Is this a v0.1 blocker?
+      placeholder: "yes: my diagram cannot be expressed / no: nice to have"

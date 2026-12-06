@@ -14,7 +14,7 @@ derived data.
 diagram/v1  ->  measurement  ->  ELK layout  ->  orthogonal routing  ->  SVG
 ```
 
-![Flowchart rendered from a declarative IR](docs/assets/flow.svg)
+![Flowchart rendered from a declarative IR](https://raw.githubusercontent.com/jioshiyu/declarative-diagram/main/docs/assets/showcase-flow.png)
 
 Status: **alpha**. The engine is usable, tested and deterministic; the public
 API and IR may still change in minor releases.
@@ -34,6 +34,15 @@ API and IR may still change in minor releases.
   elements. They never pollute the logical model.
 - Multi-page rendering, grouped/swimlane layouts and external subflow files are
   available through the same model; see `docs/` for the full IR.
+
+## Gallery
+
+| Flowchart | ER (Chen) | OAuth 2.0 |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/jioshiyu/declarative-diagram/main/docs/assets/showcase-flow.png" width="260" alt="Flowchart"> | <img src="https://raw.githubusercontent.com/jioshiyu/declarative-diagram/main/docs/assets/showcase-er-chen.png" width="520" alt="Chen ER diagram"> | <img src="https://raw.githubusercontent.com/jioshiyu/declarative-diagram/main/docs/assets/showcase-oauth.png" width="260" alt="OAuth 2.0 authorization code flow"> |
+
+All three are generated from YAML in [`examples/`](examples/) with the default
+gates. No coordinates or manual connector geometry are in the input.
 
 ## Install
 
@@ -212,11 +221,14 @@ regressions are checked through the IR, the scene model and the rendered SVG.
   `render_pages_path`.
 - [Status and scope](docs/status.md): what is supported and what is not.
 - [Error reference](docs/errors.md): `MODEL_*`, `ROUTE_*`, `LABEL_*` and warnings.
+- [Architecture](docs/architecture.md): layers, determinism and extension points.
+- [FAQ](docs/faq.md): elkjs install, check failures, CJK, import and scope.
 - [Release checklist](docs/release.md): tag-driven PyPI release and trusted publishing.
 - [Roadmap](ROADMAP.md): 0.1 through 1.0, and explicit non-goals.
 - [Examples](examples/): basic flow, Chen/Crow's Foot ER, a business-shaped
   reimbursement process, and process/schema acceptance examples.
 - [Contributing](CONTRIBUTING.md): test-first slices and design rules.
+- [Code of Conduct](CODE_OF_CONDUCT.md) and [Security](SECURITY.md).
 - [User trial kit](trials/README.md): a 30–45 minute usability protocol
   (send [participant-packet.md](trials/participant-packet.md) to participants).
 

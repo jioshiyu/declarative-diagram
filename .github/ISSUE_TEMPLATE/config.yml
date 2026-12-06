@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/jioshiyu/declarative-diagram#readme
+    about: Install, IR, CLI and examples
+  - name: Security report
+    url: https://github.com/jioshiyu/declarative-diagram/security/policy
+    about: Please do not open a public issue for vulnerabilities

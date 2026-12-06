@@ -1,0 +1,58 @@
+name: Bug report
+description: A wrong SVG, a false gate, or an installation problem
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please include a **minimal** YAML model. If the SVG looks wrong but
+        `ddiag check` is green, say so explicitly: that is a gate defect.
+  - type: input
+    id: version
+    attributes:
+      label: declarative-diagram version
+      placeholder: output of `ddiag --version`
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS / Python / Node / elkjs
+      placeholder: Windows 11, Python 3.13, Node 24.22, elkjs 0.12.2
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: ddiag doctor --json
+      render: json
+    validations:
+      required: false
+  - type: textarea
+    id: model
+    attributes:
+      label: Minimal YAML
+      description: The smallest model that reproduces the problem.
+      render: yaml
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: ddiag check flow.yaml --json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: Violations, metrics, or a screenshot. Do not paste secrets.
+    validations:
+      required: true
