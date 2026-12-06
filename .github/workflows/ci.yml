@@ -51,7 +51,7 @@ jobs:
           python -m venv .smoke
           .smoke/bin/python -m pip install dist/*.whl
           .smoke/bin/python -c "import diagram_kit; print(diagram_kit.__version__)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
