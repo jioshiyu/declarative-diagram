@@ -1,7 +1,7 @@
 # Release checklist
 
-> Current published release: `0.1.0a0` (tag `v0.1.0a0`).
-> Pre-release install: `pip install --pre declarative-diagram`.
+> Current release: `0.1.0` (tag `v0.1.0`).
+> Install: `pip install declarative-diagram`.
 
 This repository is prepared for a **tag-driven** release. Publishing is done
 from GitHub Actions with PyPI Trusted Publishing; no API token is stored in
@@ -64,9 +64,9 @@ Check that the wheel contains:
 ## Tag and publish
 
 ```bash
-git tag -a v0.1.0a0 -m "declarative-diagram 0.1.0a0"
+git tag -a v0.1.0 -m "declarative-diagram 0.1.0"
 git push origin main
-git push origin v0.1.0a0
+git push origin v0.1.0
 ```
 
 The tag starts `.github/workflows/release.yml`; the `publish` job uses
@@ -74,7 +74,7 @@ The tag starts `.github/workflows/release.yml`; the `publish` job uses
 
 ## After publishing
 
-- Verify `pip install declarative-diagram==0.1.0a0` in a clean environment.
+- Verify `pip install declarative-diagram==0.1.0` in a clean environment.
 - Run `ddiag doctor` and `ddiag render examples/basic/flow.yaml`.
 - Create a GitHub release with the wheel and sdist attached.
 - Do not reuse a version number; bump before retrying a failed upload.

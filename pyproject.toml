@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "declarative-diagram"
-version = "0.1.0a0"
+version = "0.1.0"
 description = "Declarative flowcharts and ER diagrams: describe the model, get a routed SVG."
 readme = "README.md"
 requires-python = ">=3.10"

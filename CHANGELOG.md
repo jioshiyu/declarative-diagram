@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented here.
 
-## [0.1.0a0] - unreleased
+## [0.1.0] - 2026-12-06
 
 First standalone public packaging of the declarative diagram engine.
 

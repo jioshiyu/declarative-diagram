@@ -43,12 +43,10 @@ Requirements:
 - Node.js 22+ and `elkjs` 0.12.x (ELK does the layered layout; it is not
   bundled in the Python wheel)
 
-From PyPI (the current `0.1.0a0` is a pre-release):
+From PyPI:
 
 ```bash
-python -m pip install --pre declarative-diagram
-# or pin the exact version:
-python -m pip install declarative-diagram==0.1.0a0
+python -m pip install declarative-diagram
 ```
 
 From a checkout:

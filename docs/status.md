@@ -1,7 +1,7 @@
 # Status and scope
 
-`declarative-diagram` 0.1.0a0 is an alpha, published on PyPI:
-https://pypi.org/project/declarative-diagram/0.1.0a0/ The goal is narrow: produce a
+`declarative-diagram` 0.1.0 is an alpha, published on PyPI:
+https://pypi.org/project/declarative-diagram/ The goal is narrow: produce a
 **correct, deterministic, editable-afterward** diagram from a logical model.
 It is not a drawing canvas.
 
