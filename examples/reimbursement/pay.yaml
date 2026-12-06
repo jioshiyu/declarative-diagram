@@ -1,0 +1,33 @@
+schema: diagram/v1
+kind: flowchart
+title: 出纳付款
+interface:
+  in: {node: cashier, port: in}
+  out: {node: notify, port: out}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: cashier
+    kind: process
+    label: 出纳核对收款账户并付款
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: notify
+    kind: process
+    label: 通知申请人并归档凭证
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: cashier, port: in}}
+  - {id: e2, from: {node: cashier, port: out}, to: {node: notify, port: in}}
+  - {id: e3, from: {node: notify, port: out}, to: {node: end, port: in}}

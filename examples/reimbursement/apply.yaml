@@ -1,0 +1,51 @@
+schema: diagram/v1
+kind: flowchart
+title: 提交与资料校验
+interface:
+  in: {node: intake, port: in}
+  ok: {node: accepted, port: out}
+  reject: {node: rejected, port: out}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: intake
+    kind: process
+    label: 接收报销申请、发票与审批附件
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: check
+    kind: decision
+    label: 资料齐全?
+    ports:
+      - {id: in, side: top}
+      - {id: "yes", side: bottom}
+      - {id: "no", side: right}
+  - id: accepted
+    kind: process
+    label: 标记资料通过
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: rejected
+    kind: process
+    label: 退回申请人补正
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in_ok, side: left}
+      - {id: in_reject, side: right}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: intake, port: in}}
+  - {id: e2, from: {node: intake, port: out}, to: {node: check, port: in}}
+  - {id: e3, from: {node: check, port: "yes"}, to: {node: accepted, port: in}, label: 是}
+  - {id: e4, from: {node: check, port: "no"}, to: {node: rejected, port: in}, label: 否}
+  - {id: e5, from: {node: accepted, port: out}, to: {node: end, port: in_ok}}
+  - {id: e6, from: {node: rejected, port: out}, to: {node: end, port: in_reject}}

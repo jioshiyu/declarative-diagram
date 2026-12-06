@@ -1,0 +1,40 @@
+schema: diagram/v1
+kind: er
+notation: crowsfoot
+title: 报销数据模型（真实样例）
+direction: LR
+nodes:
+  - id: employee
+    kind: entity
+    label: 员工
+    attributes:
+      - {name: 工号, key: true}
+      - {name: 姓名}
+      - {name: 部门}
+  - id: claim
+    kind: entity
+    label: 报销单
+    attributes:
+      - {name: 报销单号, key: true}
+      - {name: 金额}
+      - {name: 状态}
+      - {name: 提交日期}
+  - id: item
+    kind: entity
+    label: 报销明细
+    attributes:
+      - {name: 明细号, key: true}
+      - {name: 金额}
+      - {name: 费用科目}
+  - id: approval
+    kind: entity
+    label: 审批记录
+    attributes:
+      - {name: 审批号, key: true}
+      - {name: 结果}
+      - {name: 意见}
+      - {name: 时间}
+edges:
+  - {id: r1, from: {node: employee}, to: {node: claim}, kind: relationship, cardinality: {from: "1", to: "N"}}
+  - {id: r2, from: {node: claim}, to: {node: item}, kind: relationship, cardinality: {from: "1", to: "N"}}
+  - {id: r3, from: {node: claim}, to: {node: approval}, kind: relationship, cardinality: {from: "1", to: "N"}}

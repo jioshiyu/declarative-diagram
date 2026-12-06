@@ -214,6 +214,8 @@ regressions are checked through the IR, the scene model and the rendered SVG.
 - [Error reference](docs/errors.md): `MODEL_*`, `ROUTE_*`, `LABEL_*` and warnings.
 - [Release checklist](docs/release.md): tag-driven PyPI release and trusted publishing.
 - [Roadmap](ROADMAP.md): 0.1 through 1.0, and explicit non-goals.
+- [Examples](examples/): basic flow, Chen/Crow's Foot ER, and a business-shaped
+  reimbursement process with external subflows.
 - [Contributing](CONTRIBUTING.md): test-first slices and design rules.
 
 

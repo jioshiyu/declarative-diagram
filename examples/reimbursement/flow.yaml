@@ -1,0 +1,61 @@
+schema: diagram/v1
+kind: flowchart
+title: 报销流程（真实样例）
+direction: TB
+subgraphs:
+  apply:
+    source: apply.yaml
+  approve:
+    source: approve.yaml
+  pay:
+    source: pay.yaml
+nodes:
+  - id: start
+    kind: start
+    label: 发起报销
+    ports:
+      - {id: out, side: bottom}
+  - id: apply_call
+    kind: subflow
+    ref: apply
+    label: 填写与资料校验
+    ports:
+      - {id: in, side: top}
+      - {id: ok, side: bottom}
+      - {id: reject, side: right}
+  - id: approve_call
+    kind: subflow
+    ref: approve
+    label: 主管与财务审批
+    ports:
+      - {id: in, side: top}
+      - {id: ok, side: bottom}
+      - {id: reject, side: right}
+  - id: pay_call
+    kind: subflow
+    ref: pay
+    label: 出纳付款
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: rejected
+    kind: process
+    label: 退回并通知申请人
+    ports:
+      - {id: in_apply, side: top}
+      - {id: in_approve, side: left}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 归档
+    ports:
+      - {id: in_pay, side: top}
+      - {id: in_reject, side: right}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: apply_call, port: in}}
+  - {id: e2, from: {node: apply_call, port: ok}, to: {node: approve_call, port: in}}
+  - {id: e3, from: {node: apply_call, port: reject}, to: {node: rejected, port: in_apply}}
+  - {id: e4, from: {node: approve_call, port: ok}, to: {node: pay_call, port: in}}
+  - {id: e5, from: {node: approve_call, port: reject}, to: {node: rejected, port: in_approve}}
+  - {id: e6, from: {node: pay_call, port: out}, to: {node: end, port: in_pay}}
+  - {id: e7, from: {node: rejected, port: out}, to: {node: end, port: in_reject}}

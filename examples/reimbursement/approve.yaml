@@ -1,0 +1,68 @@
+schema: diagram/v1
+kind: flowchart
+title: 主管与财务审批
+interface:
+  in: {node: manager, port: in}
+  ok: {node: approved, port: out}
+  reject: {node: rejected, port: out}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: manager
+    kind: process
+    label: 主管审批
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: compliance
+    kind: decision
+    label: 符合制度?
+    ports:
+      - {id: in, side: top}
+      - {id: "yes", side: bottom}
+      - {id: "no", side: right}
+  - id: amount
+    kind: decision
+    label: 金额超过 5000?
+    ports:
+      - {id: in, side: top}
+      - {id: "yes", side: bottom}
+      - {id: "no", side: right}
+  - id: finance
+    kind: process
+    label: 财务复核
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: approved
+    kind: process
+    label: 标记审批通过
+    ports:
+      - {id: in_direct, side: top}
+      - {id: in_finance, side: left}
+      - {id: out, side: bottom}
+  - id: rejected
+    kind: process
+    label: 记录驳回原因
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in_approved, side: left}
+      - {id: in_rejected, side: right}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: manager, port: in}}
+  - {id: e2, from: {node: manager, port: out}, to: {node: compliance, port: in}}
+  - {id: e3, from: {node: compliance, port: "yes"}, to: {node: amount, port: in}, label: 是}
+  - {id: e4, from: {node: compliance, port: "no"}, to: {node: rejected, port: in}, label: 否}
+  - {id: e5, from: {node: amount, port: "yes"}, to: {node: finance, port: in}, label: 是}
+  - {id: e6, from: {node: amount, port: "no"}, to: {node: approved, port: in_direct}, label: 否}
+  - {id: e7, from: {node: finance, port: out}, to: {node: approved, port: in_finance}}
+  - {id: e8, from: {node: approved, port: out}, to: {node: end, port: in_approved}}
+  - {id: e9, from: {node: rejected, port: out}, to: {node: end, port: in_rejected}}
