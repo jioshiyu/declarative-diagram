@@ -19,3 +19,4 @@ package-lock.json.bak
 !tests/golden/**/*.svg
 .DS_Store
 Thumbs.db
+.smoke/

@@ -46,6 +46,11 @@ jobs:
           python -m pip install --upgrade build twine
           python -m build
           python -m twine check dist/*
+      - name: Wheel smoke install
+        run: |
+          python -m venv .smoke
+          .smoke/bin/python -m pip install dist/*.whl
+          .smoke/bin/python -c "import diagram_kit; print(diagram_kit.__version__)"
       - uses: actions/upload-artifact@v4
         with:
           name: dist

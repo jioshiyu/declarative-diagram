@@ -49,6 +49,33 @@ From PyPI:
 python -m pip install declarative-diagram
 ```
 
+The Python package does **not** bundle `elkjs`. Install it once in any
+directory and point `DDIAG_ELK_HOME` at that directory:
+
+```bash
+mkdir -p ~/.local/share/ddiag-elk
+cd ~/.local/share/ddiag-elk
+npm init -y
+npm install elkjs@0.12.2
+export DDIAG_ELK_HOME="$PWD"
+```
+
+Windows PowerShell:
+
+```powershell
+mkdir "$HOME\ddiag-elk"
+cd "$HOME\ddiag-elk"
+npm init -y
+npm install elkjs@0.12.2
+$env:DDIAG_ELK_HOME = "$PWD"
+```
+
+Then verify:
+
+```bash
+ddiag doctor
+```
+
 From a checkout:
 
 ```bash
@@ -65,7 +92,8 @@ export DDIAG_ELKJS=/path/to/node_modules/elkjs
 # or: export DDIAG_ELK_HOME=/path/to/project-with-node_modules
 ```
 
-On Windows PowerShell use `$env:DDIAG_ELKJS = "..."`.
+On Windows PowerShell use `$env:DDIAG_ELKJS = "..."` or
+`$env:DDIAG_ELK_HOME = "..."`.
 
 ## Quick start
 

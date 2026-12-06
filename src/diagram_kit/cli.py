@@ -375,8 +375,16 @@ def cmd_doctor(args) -> int:
              f"  pyyaml      {checks['pyyaml']}",
              f"  pillow      {checks['pillow']}",
              f"  fonttools   {checks['fonttools']}"]
-    if not ok:
+    next_actions: list[str] = []
+    if not node:
+        next_actions.append("install Node.js 22+ and put it on PATH, or set DDIAG_NODE")
+    if not elkjs:
+        next_actions.append("install elkjs in any directory: mkdir ddiag-elk && cd ddiag-elk && npm init -y && npm install elkjs@0.12.2")
+        next_actions.append("then set DDIAG_ELK_HOME to that directory (or DDIAG_ELKJS to node_modules/elkjs)")
+    payload["data"]["next_actions"] = next_actions
+    if next_actions:
         lines.append("doctor: environment is incomplete")
+        lines += [f"  next: {a}" for a in next_actions]
     _emit(payload, args.json, "\n".join(lines))
     return EXIT_OK if ok else EXIT_ENV
 
