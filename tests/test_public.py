@@ -59,6 +59,18 @@ class CliTest(unittest.TestCase):
         self.assertIn("node:start", ids)
         self.assertIn("edge:e1", ids)
 
+    def test_er_scene_and_file_output(self):
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "er.scene.json"
+            rc, payload = run_json("scene", CHEN, "--out", str(out))
+            self.assertEqual(rc, 0, payload)
+            self.assertTrue(out.is_file())
+            saved = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(saved["schema"], "diagram-scene/v1")
+            kinds = {e["kind"] for e in saved["elements"]}
+            self.assertIn("attribute", kinds)
+            self.assertIn("connector", kinds)
+
     def test_independent_check(self):
         rc, payload = run_json("check", FLOW, "--independent")
         self.assertEqual(rc, 0, payload)
