@@ -1,0 +1,41 @@
+schema: diagram/v1
+kind: flowchart
+title: 泳道报销
+direction: TB
+lanes:
+  - {id: customer, label: 客户, nodes: [start, submit]}
+  - {id: service, label: 服务, nodes: [check, approve, end]}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: submit
+    kind: process
+    label: 提交申请
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: check
+    kind: process
+    label: 审核
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: approve
+    kind: process
+    label: 批准
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: submit, port: in}}
+  - {id: e2, from: {node: submit, port: out}, to: {node: check, port: in}}
+  - {id: e3, from: {node: check, port: out}, to: {node: approve, port: in}}
+  - {id: e4, from: {node: approve, port: out}, to: {node: end, port: in}}

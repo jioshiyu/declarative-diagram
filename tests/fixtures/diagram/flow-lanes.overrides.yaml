@@ -1,0 +1,3 @@
+schema: diagram-overrides/v1
+pins:
+  start: {x: 10, y: 10}

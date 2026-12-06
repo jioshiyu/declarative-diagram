@@ -1,0 +1,17 @@
+schema: diagram/v1
+kind: flowchart
+direction: TB
+title: 显式断页
+constraints:
+  pageBreaks: [c]
+nodes:
+  - {id: start, kind: start, label: 开始, ports: [{id: out, side: bottom}]}
+  - {id: a, kind: process, label: A, ports: [{id: in, side: top}, {id: out, side: bottom}]}
+  - {id: b, kind: process, label: B, ports: [{id: in, side: top}, {id: out, side: bottom}]}
+  - {id: c, kind: process, label: C, ports: [{id: in, side: top}, {id: out, side: bottom}]}
+  - {id: end, kind: end, label: 结束, ports: [{id: in, side: top}]}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: a, port: in}}
+  - {id: e2, from: {node: a, port: out}, to: {node: b, port: in}}
+  - {id: e3, from: {node: b, port: out}, to: {node: c, port: in}}
+  - {id: e4, from: {node: c, port: out}, to: {node: end, port: in}}

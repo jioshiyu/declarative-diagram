@@ -1,0 +1,34 @@
+schema: diagram/v1
+kind: flowchart
+title: 超长泳道名省略
+direction: LR
+lanes:
+  - {id: front, label: 前台接待与客户身份核验以及材料初审服务组, nodes: [start, check]}
+  - {id: back, label: 后台风控审批财务复核与最终归档处理服务组, nodes: [approve, end]}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: right}
+  - id: check
+    kind: process
+    label: 初审
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: right}
+  - id: approve
+    kind: process
+    label: 处理
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: right}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: left}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: check, port: in}}
+  - {id: e2, from: {node: check, port: out}, to: {node: approve, port: in}}
+  - {id: e3, from: {node: approve, port: out}, to: {node: end, port: in}}

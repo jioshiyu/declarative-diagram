@@ -1,0 +1,25 @@
+schema: diagram/v1
+kind: er
+notation: chen
+direction: LR
+title: 弱实体
+nodes:
+  - id: customer
+    kind: entity
+    label: 客户
+    attributes:
+      - {name: 客户号, key: true, slot: 0}
+  - id: contact
+    kind: entity
+    label: 联系人
+    weak: true
+    attributes:
+      - {name: 姓名, partial: true, slot: 0}
+      - {name: 电话, slot: 1}
+  - id: has
+    kind: relationship
+    label: 拥有
+    identifying: true
+edges:
+  - {id: r1, from: {node: customer}, to: {node: has}, kind: relationship, cardinality: {from: "1", to: "N"}}
+  - {id: r2, from: {node: has}, to: {node: contact}, kind: relationship, cardinality: {from: "1", to: "N"}}

@@ -1,0 +1,41 @@
+schema: diagram/v1
+kind: flowchart
+title: 自下而上分支
+direction: BT
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: top}
+  - id: check
+    kind: decision
+    label: 通过?
+    ports:
+      - {id: in, side: bottom}
+      - {id: "yes", side: top}
+      - {id: "no", side: right}
+  - id: ok
+    kind: process
+    label: 通过处理
+    ports:
+      - {id: in, side: bottom}
+      - {id: out, side: top}
+  - id: reject
+    kind: process
+    label: 退回处理
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: top}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in1, side: bottom, order: 0}
+      - {id: in2, side: bottom, order: 1}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: check, port: in}}
+  - {id: e2, from: {node: check, port: "yes"}, to: {node: ok, port: in}, label: 是}
+  - {id: e3, from: {node: check, port: "no"}, to: {node: reject, port: in}, label: 否}
+  - {id: e4, from: {node: ok, port: out}, to: {node: end, port: in1}}
+  - {id: e5, from: {node: reject, port: out}, to: {node: end, port: in2}}

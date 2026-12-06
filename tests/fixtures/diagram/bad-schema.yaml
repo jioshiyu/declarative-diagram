@@ -1,0 +1,8 @@
+schema: diagram/v1
+kind: flowchart
+title: 非法 kind
+nodes:
+  - {id: a, kind: start, label: 开始}
+  - {id: b, kind: bogus, label: 未知单元}
+edges:
+  - {from: {node: a}, to: {node: b}}

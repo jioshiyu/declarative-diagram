@@ -1,0 +1,1139 @@
+[
+  {
+    "elements": [
+      {
+        "box": [
+          147.3,
+          452.0,
+          0.0,
+          64.0
+        ],
+        "edge_id": "e1",
+        "id": "edge:e1",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            147.3,
+            516.0
+          ],
+          [
+            147.3,
+            452.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          147.3,
+          336.0,
+          0.0,
+          64.0
+        ],
+        "edge_id": "e2",
+        "id": "edge:e2",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            147.3,
+            400.0
+          ],
+          [
+            147.3,
+            336.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          170.7,
+          188.0,
+          113.3,
+          64.0
+        ],
+        "edge_id": "e3",
+        "id": "edge:e3",
+        "kind": "edge",
+        "label": {
+          "anchor": "start",
+          "box": [
+            177.7,
+            228.0,
+            11.0,
+            12.0
+          ],
+          "text": "是",
+          "x": 177.7,
+          "y": 237.0
+        },
+        "points": [
+          [
+            170.7,
+            252.0
+          ],
+          [
+            170.7,
+            222.0
+          ],
+          [
+            284,
+            222.0
+          ],
+          [
+            284,
+            188.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          40.0,
+          162.0,
+          201.3,
+          422.0
+        ],
+        "edge_id": "e4",
+        "id": "edge:e4",
+        "kind": "edge",
+        "label": {
+          "anchor": "middle",
+          "box": [
+            223.8,
+            279.0,
+            11.0,
+            6.0
+          ],
+          "text": "否",
+          "x": 229.3,
+          "y": 288.0
+        },
+        "points": [
+          [
+            217.3,
+            294.0
+          ],
+          [
+            241.3,
+            294.0
+          ],
+          [
+            241.3,
+            584.0
+          ],
+          [
+            40.0,
+            584.0
+          ],
+          [
+            40.0,
+            162.0
+          ],
+          [
+            64.0,
+            162.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          124.0,
+          188.0,
+          0.0,
+          64.0
+        ],
+        "edge_id": "e5",
+        "id": "edge:e5",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            124.0,
+            188.0
+          ],
+          [
+            124.0,
+            252.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          284,
+          72.0,
+          0,
+          64.0
+        ],
+        "edge_id": "e6",
+        "id": "edge:e6",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            284,
+            136.0
+          ],
+          [
+            284,
+            72.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          102.3,
+          516.0,
+          90.0,
+          44.0
+        ],
+        "id": "node:start",
+        "kind": "node",
+        "label": "开始",
+        "node_id": "start",
+        "text": [
+          {
+            "text": "开始",
+            "x": 147.3,
+            "y": 538.0
+          }
+        ]
+      },
+      {
+        "box": [
+          87.3,
+          400.0,
+          120.0,
+          52.0
+        ],
+        "id": "node:input",
+        "kind": "node",
+        "label": "输入数据",
+        "node_id": "input",
+        "text": [
+          {
+            "text": "输入数据",
+            "x": 147.3,
+            "y": 426.0
+          }
+        ]
+      },
+      {
+        "box": [
+          77.3,
+          252.0,
+          140.0,
+          84.0
+        ],
+        "id": "node:check",
+        "kind": "node",
+        "label": "数据合法?",
+        "node_id": "check",
+        "text": [
+          {
+            "text": "数据合法?",
+            "x": 147.3,
+            "y": 294.0
+          }
+        ]
+      },
+      {
+        "box": [
+          224.0,
+          136.0,
+          120.0,
+          52.0
+        ],
+        "id": "node:deduct",
+        "kind": "node",
+        "label": "处理数据",
+        "node_id": "deduct",
+        "text": [
+          {
+            "text": "处理数据",
+            "x": 284.0,
+            "y": 162.0
+          }
+        ]
+      },
+      {
+        "box": [
+          64.0,
+          136.0,
+          120.0,
+          52.0
+        ],
+        "id": "node:retry",
+        "kind": "node",
+        "label": "重试",
+        "node_id": "retry",
+        "text": [
+          {
+            "text": "重试",
+            "x": 124.0,
+            "y": 162.0
+          }
+        ]
+      },
+      {
+        "box": [
+          239.0,
+          28.0,
+          90.0,
+          44.0
+        ],
+        "id": "node:end",
+        "kind": "node",
+        "label": "结束",
+        "node_id": "end",
+        "text": [
+          {
+            "text": "结束",
+            "x": 284.0,
+            "y": 50.0
+          }
+        ]
+      }
+    ],
+    "page": {
+      "continuations": [
+        {
+          "connector": "C4",
+          "direction": "out",
+          "edge": "e2",
+          "marker_x": 75.3,
+          "marker_y": 40.0,
+          "page": 2,
+          "x": 119.3,
+          "y": 366.0
+        },
+        {
+          "connector": "C5",
+          "direction": "out",
+          "edge": "e4",
+          "marker_x": 241.3,
+          "marker_y": 40.0,
+          "page": 2,
+          "text_anchor": "start",
+          "text_x": 247.3,
+          "text_y": 62.0,
+          "x": 213.3,
+          "y": 366.0
+        },
+        {
+          "connector": "C6",
+          "direction": "out",
+          "edge": "e4",
+          "marker_x": 40.0,
+          "marker_y": 40.0,
+          "page": 2,
+          "text_anchor": "start",
+          "text_x": 46.0,
+          "text_y": 62.0,
+          "x": 12.0,
+          "y": 366.0
+        }
+      ],
+      "count": 3,
+      "group_ids": [],
+      "height": 220,
+      "index": 1,
+      "margin": 28.0,
+      "node_ids": [
+        "input",
+        "start"
+      ],
+      "route_edges": [],
+      "viewBox": [
+        0,
+        0,
+        372,
+        220
+      ],
+      "viewport": {
+        "x0": 0.0,
+        "x1": 372.0,
+        "y0": 364.0,
+        "y1": 538.0
+      },
+      "width": 372
+    },
+    "schema": "diagram-scene/v1",
+    "visible": [
+      "edge:e1",
+      "edge:e2",
+      "edge:e4",
+      "node:start",
+      "node:input"
+    ]
+  },
+  {
+    "elements": [
+      {
+        "box": [
+          147.3,
+          452.0,
+          0.0,
+          64.0
+        ],
+        "edge_id": "e1",
+        "id": "edge:e1",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            147.3,
+            516.0
+          ],
+          [
+            147.3,
+            452.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          147.3,
+          336.0,
+          0.0,
+          64.0
+        ],
+        "edge_id": "e2",
+        "id": "edge:e2",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            147.3,
+            400.0
+          ],
+          [
+            147.3,
+            336.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          170.7,
+          188.0,
+          113.3,
+          64.0
+        ],
+        "edge_id": "e3",
+        "id": "edge:e3",
+        "kind": "edge",
+        "label": {
+          "anchor": "start",
+          "box": [
+            177.7,
+            228.0,
+            11.0,
+            12.0
+          ],
+          "text": "是",
+          "x": 177.7,
+          "y": 237.0
+        },
+        "points": [
+          [
+            170.7,
+            252.0
+          ],
+          [
+            170.7,
+            222.0
+          ],
+          [
+            284,
+            222.0
+          ],
+          [
+            284,
+            188.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          40.0,
+          162.0,
+          201.3,
+          422.0
+        ],
+        "edge_id": "e4",
+        "id": "edge:e4",
+        "kind": "edge",
+        "label": {
+          "anchor": "middle",
+          "box": [
+            223.8,
+            279.0,
+            11.0,
+            6.0
+          ],
+          "text": "否",
+          "x": 229.3,
+          "y": 288.0
+        },
+        "points": [
+          [
+            217.3,
+            294.0
+          ],
+          [
+            241.3,
+            294.0
+          ],
+          [
+            241.3,
+            584.0
+          ],
+          [
+            40.0,
+            584.0
+          ],
+          [
+            40.0,
+            162.0
+          ],
+          [
+            64.0,
+            162.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          124.0,
+          188.0,
+          0.0,
+          64.0
+        ],
+        "edge_id": "e5",
+        "id": "edge:e5",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            124.0,
+            188.0
+          ],
+          [
+            124.0,
+            252.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          284,
+          72.0,
+          0,
+          64.0
+        ],
+        "edge_id": "e6",
+        "id": "edge:e6",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            284,
+            136.0
+          ],
+          [
+            284,
+            72.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          102.3,
+          516.0,
+          90.0,
+          44.0
+        ],
+        "id": "node:start",
+        "kind": "node",
+        "label": "开始",
+        "node_id": "start",
+        "text": [
+          {
+            "text": "开始",
+            "x": 147.3,
+            "y": 538.0
+          }
+        ]
+      },
+      {
+        "box": [
+          87.3,
+          400.0,
+          120.0,
+          52.0
+        ],
+        "id": "node:input",
+        "kind": "node",
+        "label": "输入数据",
+        "node_id": "input",
+        "text": [
+          {
+            "text": "输入数据",
+            "x": 147.3,
+            "y": 426.0
+          }
+        ]
+      },
+      {
+        "box": [
+          77.3,
+          252.0,
+          140.0,
+          84.0
+        ],
+        "id": "node:check",
+        "kind": "node",
+        "label": "数据合法?",
+        "node_id": "check",
+        "text": [
+          {
+            "text": "数据合法?",
+            "x": 147.3,
+            "y": 294.0
+          }
+        ]
+      },
+      {
+        "box": [
+          224.0,
+          136.0,
+          120.0,
+          52.0
+        ],
+        "id": "node:deduct",
+        "kind": "node",
+        "label": "处理数据",
+        "node_id": "deduct",
+        "text": [
+          {
+            "text": "处理数据",
+            "x": 284.0,
+            "y": 162.0
+          }
+        ]
+      },
+      {
+        "box": [
+          64.0,
+          136.0,
+          120.0,
+          52.0
+        ],
+        "id": "node:retry",
+        "kind": "node",
+        "label": "重试",
+        "node_id": "retry",
+        "text": [
+          {
+            "text": "重试",
+            "x": 124.0,
+            "y": 162.0
+          }
+        ]
+      },
+      {
+        "box": [
+          239.0,
+          28.0,
+          90.0,
+          44.0
+        ],
+        "id": "node:end",
+        "kind": "node",
+        "label": "结束",
+        "node_id": "end",
+        "text": [
+          {
+            "text": "结束",
+            "x": 284.0,
+            "y": 50.0
+          }
+        ]
+      }
+    ],
+    "page": {
+      "continuations": [
+        {
+          "connector": "C1",
+          "direction": "out",
+          "edge": "e3",
+          "marker_x": 284.0,
+          "marker_y": 32.0,
+          "page": 3,
+          "text_anchor": "start",
+          "text_x": 290.0,
+          "text_y": 54.0,
+          "x": 256.0,
+          "y": 166.0
+        },
+        {
+          "connector": "C2",
+          "direction": "out",
+          "edge": "e4",
+          "marker_x": 40.0,
+          "marker_y": 32.0,
+          "page": 3,
+          "text_anchor": "start",
+          "text_x": 34.0,
+          "text_y": 54.0,
+          "x": 12.0,
+          "y": 166.0
+        },
+        {
+          "connector": "C3",
+          "direction": "out",
+          "edge": "e5",
+          "marker_x": 124.0,
+          "marker_y": 32.0,
+          "page": 3,
+          "x": 96.0,
+          "y": 166.0
+        },
+        {
+          "connector": "C4",
+          "direction": "in",
+          "edge": "e2",
+          "marker_x": 75.3,
+          "marker_y": 188.0,
+          "page": 1,
+          "text_anchor": "start",
+          "text_x": 81.3,
+          "text_y": 170.0,
+          "x": 119.3,
+          "y": 366.0
+        },
+        {
+          "connector": "C5",
+          "direction": "in",
+          "edge": "e4",
+          "marker_x": 241.3,
+          "marker_y": 188.0,
+          "page": 1,
+          "text_anchor": "start",
+          "text_x": 247.3,
+          "text_y": 170.0,
+          "x": 213.3,
+          "y": 366.0
+        },
+        {
+          "connector": "C6",
+          "direction": "in",
+          "edge": "e4",
+          "marker_x": 40.0,
+          "marker_y": 188.0,
+          "page": 1,
+          "text_anchor": "start",
+          "text_x": 46.0,
+          "text_y": 170.0,
+          "x": 12.0,
+          "y": 366.0
+        }
+      ],
+      "count": 3,
+      "group_ids": [],
+      "height": 220,
+      "index": 2,
+      "margin": 28.0,
+      "node_ids": [
+        "check"
+      ],
+      "route_edges": [],
+      "viewBox": [
+        0,
+        0,
+        372,
+        220
+      ],
+      "viewport": {
+        "x0": 0.0,
+        "x1": 372.0,
+        "y0": 216.0,
+        "y1": 366.0
+      },
+      "width": 372
+    },
+    "schema": "diagram-scene/v1",
+    "visible": [
+      "edge:e2",
+      "edge:e3",
+      "edge:e4",
+      "edge:e5",
+      "node:check"
+    ]
+  },
+  {
+    "elements": [
+      {
+        "box": [
+          147.3,
+          452.0,
+          0.0,
+          64.0
+        ],
+        "edge_id": "e1",
+        "id": "edge:e1",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            147.3,
+            516.0
+          ],
+          [
+            147.3,
+            452.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          147.3,
+          336.0,
+          0.0,
+          64.0
+        ],
+        "edge_id": "e2",
+        "id": "edge:e2",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            147.3,
+            400.0
+          ],
+          [
+            147.3,
+            336.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          170.7,
+          188.0,
+          113.3,
+          64.0
+        ],
+        "edge_id": "e3",
+        "id": "edge:e3",
+        "kind": "edge",
+        "label": {
+          "anchor": "start",
+          "box": [
+            177.7,
+            228.0,
+            11.0,
+            12.0
+          ],
+          "text": "是",
+          "x": 177.7,
+          "y": 237.0
+        },
+        "points": [
+          [
+            170.7,
+            252.0
+          ],
+          [
+            170.7,
+            222.0
+          ],
+          [
+            284,
+            222.0
+          ],
+          [
+            284,
+            188.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          40.0,
+          162.0,
+          201.3,
+          422.0
+        ],
+        "edge_id": "e4",
+        "id": "edge:e4",
+        "kind": "edge",
+        "label": {
+          "anchor": "middle",
+          "box": [
+            223.8,
+            279.0,
+            11.0,
+            6.0
+          ],
+          "text": "否",
+          "x": 229.3,
+          "y": 288.0
+        },
+        "points": [
+          [
+            217.3,
+            294.0
+          ],
+          [
+            241.3,
+            294.0
+          ],
+          [
+            241.3,
+            584.0
+          ],
+          [
+            40.0,
+            584.0
+          ],
+          [
+            40.0,
+            162.0
+          ],
+          [
+            64.0,
+            162.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          124.0,
+          188.0,
+          0.0,
+          64.0
+        ],
+        "edge_id": "e5",
+        "id": "edge:e5",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            124.0,
+            188.0
+          ],
+          [
+            124.0,
+            252.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          284,
+          72.0,
+          0,
+          64.0
+        ],
+        "edge_id": "e6",
+        "id": "edge:e6",
+        "kind": "edge",
+        "label": null,
+        "points": [
+          [
+            284,
+            136.0
+          ],
+          [
+            284,
+            72.0
+          ]
+        ]
+      },
+      {
+        "box": [
+          102.3,
+          516.0,
+          90.0,
+          44.0
+        ],
+        "id": "node:start",
+        "kind": "node",
+        "label": "开始",
+        "node_id": "start",
+        "text": [
+          {
+            "text": "开始",
+            "x": 147.3,
+            "y": 538.0
+          }
+        ]
+      },
+      {
+        "box": [
+          87.3,
+          400.0,
+          120.0,
+          52.0
+        ],
+        "id": "node:input",
+        "kind": "node",
+        "label": "输入数据",
+        "node_id": "input",
+        "text": [
+          {
+            "text": "输入数据",
+            "x": 147.3,
+            "y": 426.0
+          }
+        ]
+      },
+      {
+        "box": [
+          77.3,
+          252.0,
+          140.0,
+          84.0
+        ],
+        "id": "node:check",
+        "kind": "node",
+        "label": "数据合法?",
+        "node_id": "check",
+        "text": [
+          {
+            "text": "数据合法?",
+            "x": 147.3,
+            "y": 294.0
+          }
+        ]
+      },
+      {
+        "box": [
+          224.0,
+          136.0,
+          120.0,
+          52.0
+        ],
+        "id": "node:deduct",
+        "kind": "node",
+        "label": "处理数据",
+        "node_id": "deduct",
+        "text": [
+          {
+            "text": "处理数据",
+            "x": 284.0,
+            "y": 162.0
+          }
+        ]
+      },
+      {
+        "box": [
+          64.0,
+          136.0,
+          120.0,
+          52.0
+        ],
+        "id": "node:retry",
+        "kind": "node",
+        "label": "重试",
+        "node_id": "retry",
+        "text": [
+          {
+            "text": "重试",
+            "x": 124.0,
+            "y": 162.0
+          }
+        ]
+      },
+      {
+        "box": [
+          239.0,
+          28.0,
+          90.0,
+          44.0
+        ],
+        "id": "node:end",
+        "kind": "node",
+        "label": "结束",
+        "node_id": "end",
+        "text": [
+          {
+            "text": "结束",
+            "x": 284.0,
+            "y": 50.0
+          }
+        ]
+      }
+    ],
+    "page": {
+      "continuations": [
+        {
+          "connector": "C1",
+          "direction": "in",
+          "edge": "e3",
+          "marker_x": 212.0,
+          "marker_y": 202.0,
+          "page": 2,
+          "x": 256.0,
+          "y": 166.0
+        },
+        {
+          "connector": "C2",
+          "direction": "in",
+          "edge": "e4",
+          "marker_x": 40.0,
+          "marker_y": 202.0,
+          "page": 2,
+          "x": 12.0,
+          "y": 166.0
+        },
+        {
+          "connector": "C3",
+          "direction": "in",
+          "edge": "e5",
+          "marker_x": 12.0,
+          "marker_y": 202.0,
+          "page": 2,
+          "text_anchor": "start",
+          "text_x": 18.0,
+          "text_y": 184.0,
+          "x": 96.0,
+          "y": 166.0
+        }
+      ],
+      "count": 3,
+      "group_ids": [],
+      "height": 220,
+      "index": 3,
+      "margin": 28.0,
+      "node_ids": [
+        "end",
+        "retry",
+        "deduct"
+      ],
+      "route_edges": [],
+      "viewBox": [
+        0,
+        0,
+        372,
+        220
+      ],
+      "viewport": {
+        "x0": 0.0,
+        "x1": 372.0,
+        "y0": -8.0,
+        "y1": 166.0
+      },
+      "width": 372
+    },
+    "schema": "diagram-scene/v1",
+    "visible": [
+      "edge:e4",
+      "edge:e6",
+      "node:deduct",
+      "node:retry",
+      "node:end"
+    ]
+  }
+]

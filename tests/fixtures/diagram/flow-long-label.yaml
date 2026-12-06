@@ -1,0 +1,24 @@
+schema: diagram/v1
+kind: flowchart
+title: 长标签换行
+direction: TB
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: review
+    kind: process
+    label: 对用户提交的报销申请进行完整性校验并核对发票金额与预算科目是否一致
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: review, port: in}}
+  - {id: e2, from: {node: review, port: out}, to: {node: end, port: in}}

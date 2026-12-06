@@ -1,0 +1,4 @@
+schema: diagram-overrides/v1
+# Crow's Foot 的属性是表内行；pin 后表头/行文本必须跟着实体走。
+pins:
+  order: {x: 302, y: 200}

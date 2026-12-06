@@ -1,0 +1,37 @@
+schema: diagram/v1
+kind: flowchart
+title: 横向泳道
+direction: LR
+lanes:
+  - {id: front, label: 前台, nodes: [start, check]}
+  - {id: back, label: 后台, nodes: [approve, end]}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: right}
+  - id: check
+    kind: decision
+    label: 是否通过
+    ports:
+      - {id: in, side: left}
+      - {id: "yes", side: right}
+      - {id: "no", side: bottom}
+  - id: approve
+    kind: process
+    label: 处理
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: right}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in_y, side: left, order: 0}
+      - {id: in_n, side: left, order: 1}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: check, port: in}}
+  - {id: e2, from: {node: check, port: "yes"}, to: {node: approve, port: in}, label: "是"}
+  - {id: e3, from: {node: approve, port: out}, to: {node: end, port: in_y}}
+  - {id: e4, from: {node: check, port: "no"}, to: {node: end, port: in_n}, label: "否"}

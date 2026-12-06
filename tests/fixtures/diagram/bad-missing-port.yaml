@@ -1,0 +1,8 @@
+schema: diagram/v1
+kind: flowchart
+title: 显式空端口
+nodes:
+  - {id: start, kind: start, label: 开始}
+  - {id: end, kind: end, label: 结束}
+edges:
+  - {id: e1, from: {node: start, port: ""}, to: {node: end, port: ""}}

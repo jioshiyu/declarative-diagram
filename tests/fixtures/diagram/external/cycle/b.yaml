@@ -1,0 +1,37 @@
+schema: diagram/v1
+kind: flowchart
+title: B
+interface:
+  in: {node: pb, port: in}
+  out: {node: pb, port: out}
+subgraphs:
+  a:
+    source: a.yaml
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: pb
+    kind: process
+    label: B处理
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: call_a
+    kind: subflow
+    ref: a
+    label: 调A
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: pb, port: in}}
+  - {id: e2, from: {node: pb, port: out}, to: {node: call_a, port: in}}
+  - {id: e3, from: {node: call_a, port: out}, to: {node: end, port: in}}

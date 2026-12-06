@@ -1,0 +1,24 @@
+schema: diagram/v1
+kind: flowchart
+title: 自右向左
+direction: RL
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: left}
+  - id: check
+    kind: process
+    label: 处理
+    ports:
+      - {id: in, side: right}
+      - {id: out, side: left}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: right}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: check, port: in}}
+  - {id: e2, from: {node: check, port: out}, to: {node: end, port: in}}

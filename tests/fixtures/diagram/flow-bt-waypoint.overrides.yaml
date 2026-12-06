@@ -1,0 +1,7 @@
+schema: diagram-overrides/v1
+waypoints:
+  e1:
+    - [72, 200]
+    - [100, 200]
+    - [100, 190]
+    - [72, 190]

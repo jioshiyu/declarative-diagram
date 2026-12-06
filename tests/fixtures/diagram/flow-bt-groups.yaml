@@ -1,0 +1,28 @@
+schema: diagram/v1
+kind: flowchart
+title: 自下而上分组
+direction: BT
+groups:
+  - id: lower
+    label: 下半段
+    nodes: [start, check]
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: top}
+  - id: check
+    kind: process
+    label: 处理
+    ports:
+      - {id: in, side: bottom}
+      - {id: out, side: top}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: bottom}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: check, port: in}}
+  - {id: e2, from: {node: check, port: out}, to: {node: end, port: in}}

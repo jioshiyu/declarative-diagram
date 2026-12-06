@@ -1,0 +1,11 @@
+schema: diagram/v1
+kind: flowchart
+title: 自动端口自下而上
+direction: BT
+nodes:
+  - {id: start, kind: start, label: 开始}
+  - {id: a, kind: process, label: 处理}
+  - {id: end, kind: end, label: 结束}
+edges:
+  - {id: e1, from: {node: start}, to: {node: a}}
+  - {id: e2, from: {node: a}, to: {node: end}}

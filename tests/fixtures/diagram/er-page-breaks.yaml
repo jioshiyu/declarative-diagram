@@ -1,0 +1,28 @@
+schema: diagram/v1
+kind: er
+notation: crowsfoot
+direction: TB
+title: ER 显式断页
+constraints:
+  pageBreaks: [product]
+nodes:
+  - id: customer
+    kind: entity
+    label: 客户
+    attributes: [{name: 客户号, key: true}, {name: 姓名}]
+  - id: order
+    kind: entity
+    label: 订单
+    attributes: [{name: 订单号, key: true}, {name: 下单时间}]
+  - id: item
+    kind: entity
+    label: 明细
+    attributes: [{name: 明细号, key: true}, {name: 数量}]
+  - id: product
+    kind: entity
+    label: 商品
+    attributes: [{name: 商品号, key: true}, {name: 名称}]
+edges:
+  - {id: r1, from: {node: customer}, to: {node: order}, kind: relationship, cardinality: {from: "1", to: "N"}}
+  - {id: r2, from: {node: order}, to: {node: item}, kind: relationship, cardinality: {from: "1", to: "N"}}
+  - {id: r3, from: {node: item}, to: {node: product}, kind: relationship, cardinality: {from: "N", to: "1"}}

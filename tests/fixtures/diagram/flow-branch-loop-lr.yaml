@@ -1,0 +1,48 @@
+schema: diagram/v1
+kind: flowchart
+title: LR 分支与回边
+direction: LR
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: right}
+  - id: input
+    kind: io
+    label: 输入数据
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: right}
+  - id: check
+    kind: decision
+    label: 数据合法?
+    ports:
+      - {id: in, side: left}
+      - {id: loop, side: left, order: 1}
+      - {id: "yes", side: right}
+      - {id: "no", side: bottom}
+  - id: deduct
+    kind: process
+    label: 处理数据
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: right}
+  - id: retry
+    kind: process
+    label: 重试
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: right}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: left}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: input, port: in}}
+  - {id: e2, from: {node: input, port: out}, to: {node: check, port: in}}
+  - {id: e3, from: {node: check, port: "yes"}, to: {node: deduct, port: in}, label: 是}
+  - {id: e4, from: {node: check, port: "no"}, to: {node: retry, port: in}, label: 否}
+  - {id: e5, from: {node: retry, port: out}, to: {node: check, port: loop}}
+  - {id: e6, from: {node: deduct, port: out}, to: {node: end, port: in}}

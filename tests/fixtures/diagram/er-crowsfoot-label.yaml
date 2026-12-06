@@ -1,0 +1,21 @@
+schema: diagram/v1
+kind: er
+notation: crowsfoot
+direction: LR
+title: 有关系名的订单
+nodes:
+  - id: customer
+    kind: entity
+    label: 客户
+    attributes: [{name: 客户号, key: true}]
+  - id: order
+    kind: entity
+    label: 订单
+    attributes: [{name: 订单号, key: true}]
+edges:
+  - id: r1
+    from: {node: customer}
+    to: {node: order}
+    kind: relationship
+    label: 下单
+    cardinality: {from: "1", to: "N"}

@@ -1,0 +1,305 @@
+{
+  "elements": [
+    {
+      "box": [
+        208.0,
+        280.0,
+        170.0,
+        0.0
+      ],
+      "edge_id": "r1",
+      "id": "edge:r1",
+      "kind": "edge",
+      "points": [
+        [
+          208.0,
+          280.0
+        ],
+        [
+          378.0,
+          280.0
+        ]
+      ]
+    },
+    {
+      "box": [
+        488.0,
+        280.0,
+        170.0,
+        0.0
+      ],
+      "edge_id": "r2",
+      "id": "edge:r2",
+      "kind": "edge",
+      "points": [
+        [
+          658.0,
+          280.0
+        ],
+        [
+          488.0,
+          280.0
+        ]
+      ]
+    },
+    {
+      "attr_id": "student.学号",
+      "box": [
+        138.0,
+        202.0,
+        0.0,
+        46.0
+      ],
+      "id": "connector:student.学号",
+      "kind": "connector",
+      "points": [
+        [
+          138.0,
+          248.0
+        ],
+        [
+          138.0,
+          202.0
+        ]
+      ]
+    },
+    {
+      "attr_id": "student.姓名",
+      "box": [
+        138.0,
+        312.0,
+        0.0,
+        46.0
+      ],
+      "id": "connector:student.姓名",
+      "kind": "connector",
+      "points": [
+        [
+          138.0,
+          312.0
+        ],
+        [
+          138.0,
+          358.0
+        ]
+      ]
+    },
+    {
+      "attr_id": "course.课程号",
+      "box": [
+        728.0,
+        202.0,
+        0.0,
+        46.0
+      ],
+      "id": "connector:course.课程号",
+      "kind": "connector",
+      "points": [
+        [
+          728.0,
+          248.0
+        ],
+        [
+          728.0,
+          202.0
+        ]
+      ]
+    },
+    {
+      "attr_id": "course.课程名",
+      "box": [
+        728.0,
+        312.0,
+        0.0,
+        46.0
+      ],
+      "id": "connector:course.课程名",
+      "kind": "connector",
+      "points": [
+        [
+          728.0,
+          312.0
+        ],
+        [
+          728.0,
+          358.0
+        ]
+      ]
+    },
+    {
+      "box": [
+        68.0,
+        248.0,
+        140.0,
+        64.0
+      ],
+      "id": "node:student",
+      "kind": "node",
+      "label": "学生",
+      "node_id": "student",
+      "text": [
+        {
+          "text": "学生",
+          "x": 138.0,
+          "y": 280.0
+        }
+      ]
+    },
+    {
+      "box": [
+        378.0,
+        248.0,
+        110.0,
+        64.0
+      ],
+      "id": "node:take",
+      "kind": "node",
+      "label": "选修",
+      "node_id": "take",
+      "text": [
+        {
+          "text": "选修",
+          "x": 433.0,
+          "y": 280.0
+        }
+      ]
+    },
+    {
+      "box": [
+        658.0,
+        248.0,
+        140.0,
+        64.0
+      ],
+      "id": "node:course",
+      "kind": "node",
+      "label": "课程",
+      "node_id": "course",
+      "text": [
+        {
+          "text": "课程",
+          "x": 728.0,
+          "y": 280.0
+        }
+      ]
+    },
+    {
+      "attr_id": "student.学号",
+      "box": [
+        102.0,
+        168.0,
+        72.0,
+        34.0
+      ],
+      "id": "attr:student.学号",
+      "kind": "attribute",
+      "label": "学号",
+      "owner": "student",
+      "text": [
+        {
+          "text": "学号",
+          "x": 138.0,
+          "y": 185.0
+        }
+      ]
+    },
+    {
+      "attr_id": "student.姓名",
+      "box": [
+        102.0,
+        358.0,
+        72.0,
+        34.0
+      ],
+      "id": "attr:student.姓名",
+      "kind": "attribute",
+      "label": "姓名",
+      "owner": "student",
+      "text": [
+        {
+          "text": "姓名",
+          "x": 138.0,
+          "y": 375.0
+        }
+      ]
+    },
+    {
+      "attr_id": "course.课程号",
+      "box": [
+        692.0,
+        168.0,
+        72.0,
+        34.0
+      ],
+      "id": "attr:course.课程号",
+      "kind": "attribute",
+      "label": "课程号",
+      "owner": "course",
+      "text": [
+        {
+          "text": "课程号",
+          "x": 728.0,
+          "y": 185.0
+        }
+      ]
+    },
+    {
+      "attr_id": "course.课程名",
+      "box": [
+        692.0,
+        358.0,
+        72.0,
+        34.0
+      ],
+      "id": "attr:course.课程名",
+      "kind": "attribute",
+      "label": "课程名",
+      "owner": "course",
+      "text": [
+        {
+          "text": "课程名",
+          "x": 728.0,
+          "y": 375.0
+        }
+      ]
+    },
+    {
+      "box": [
+        255.5,
+        262.0,
+        10.0,
+        11.0
+      ],
+      "edge_id": "r1",
+      "id": "label:card:r1.from",
+      "kind": "label",
+      "text": "m"
+    },
+    {
+      "box": [
+        620.5,
+        262.0,
+        7.0,
+        11.0
+      ],
+      "edge_id": "r2",
+      "id": "label:card:r2.from",
+      "kind": "label",
+      "text": "n"
+    }
+  ],
+  "page": {
+    "count": 1,
+    "height": 420,
+    "index": 1,
+    "margin": 28,
+    "viewBox": [
+      0,
+      0,
+      826,
+      420
+    ],
+    "width": 826
+  },
+  "schema": "diagram-scene/v1"
+}

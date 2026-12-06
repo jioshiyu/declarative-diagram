@@ -1,0 +1,8 @@
+{
+  "name": "declarative-diagram-tools",
+  "private": true,
+  "description": "Local elkjs runtime used by the Python package and test suite.",
+  "dependencies": {
+    "elkjs": "0.12.2"
+  }
+}

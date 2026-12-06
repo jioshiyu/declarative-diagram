@@ -1,0 +1,24 @@
+schema: diagram/v1
+kind: flowchart
+title: 预定义过程
+direction: TB
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: init
+    kind: predefined
+    label: 初始化
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: init, port: in}}
+  - {id: e2, from: {node: init, port: out}, to: {node: end, port: in}}

@@ -1,0 +1,62 @@
+schema: diagram/v1
+kind: er
+notation: crowsfoot
+title: 分页订单链
+direction: TB
+nodes:
+  - id: customer
+    kind: entity
+    label: 客户
+    attributes:
+      - {name: 客户号, key: true}
+      - {name: 姓名}
+  - id: order
+    kind: entity
+    label: 订单
+    attributes:
+      - {name: 订单号, key: true}
+      - {name: 下单时间}
+  - id: item
+    kind: entity
+    label: 订单明细
+    attributes:
+      - {name: 明细号, key: true}
+      - {name: 数量}
+  - id: product
+    kind: entity
+    label: 商品
+    attributes:
+      - {name: 商品号, key: true}
+      - {name: 名称}
+  - id: stock
+    kind: entity
+    label: 库存
+    attributes:
+      - {name: 库存号, key: true}
+      - {name: 数量}
+  - id: warehouse
+    kind: entity
+    label: 仓库
+    attributes:
+      - {name: 仓库号, key: true}
+      - {name: 地址}
+  - id: shipment
+    kind: entity
+    label: 发运
+    attributes:
+      - {name: 运单号, key: true}
+      - {name: 状态}
+  - id: carrier
+    kind: entity
+    label: 承运商
+    attributes:
+      - {name: 承运商号, key: true}
+      - {name: 名称}
+edges:
+  - {id: r1, from: {node: customer}, to: {node: order}, kind: relationship, cardinality: {from: "1", to: "N"}}
+  - {id: r2, from: {node: order}, to: {node: item}, kind: relationship, cardinality: {from: "1", to: "N"}}
+  - {id: r3, from: {node: item}, to: {node: product}, kind: relationship, cardinality: {from: "N", to: "1"}}
+  - {id: r4, from: {node: product}, to: {node: stock}, kind: relationship, cardinality: {from: "1", to: "1"}}
+  - {id: r5, from: {node: stock}, to: {node: warehouse}, kind: relationship, cardinality: {from: "N", to: "1"}}
+  - {id: r6, from: {node: warehouse}, to: {node: shipment}, kind: relationship, cardinality: {from: "1", to: "N"}}
+  - {id: r7, from: {node: shipment}, to: {node: carrier}, kind: relationship, cardinality: {from: "N", to: "1"}}

@@ -1,0 +1,38 @@
+schema: diagram/v1
+kind: flowchart
+title: 同一外部子图双实例
+direction: TB
+subgraphs:
+  billing_a:
+    source: billing.yaml
+  billing_b:
+    source: billing.yaml
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: a_call
+    kind: subflow
+    ref: billing_a
+    label: 计费A
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: b_call
+    kind: subflow
+    ref: billing_b
+    label: 计费B
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: a_call, port: in}}
+  - {id: e2, from: {node: a_call, port: out}, to: {node: b_call, port: in}}
+  - {id: e3, from: {node: b_call, port: out}, to: {node: end, port: in}}

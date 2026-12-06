@@ -1,0 +1,64 @@
+schema: diagram/v1
+kind: flowchart
+title: 子流程分组引用
+direction: TB
+groups:
+  - id: billing_zone
+    label: 计费区域
+    nodes: [billing_call]
+subgraphs:
+  billing:
+    schema: diagram/v1
+    kind: flowchart
+    title: 计费内部
+    interface:
+      in: {node: validate, port: in}
+      out: {node: commit, port: out}
+    nodes:
+      - id: start
+        kind: start
+        label: 开始
+        ports:
+          - {id: out, side: bottom}
+      - id: validate
+        kind: process
+        label: 校验
+        ports:
+          - {id: in, side: top}
+          - {id: out, side: bottom}
+      - id: commit
+        kind: process
+        label: 入账
+        ports:
+          - {id: in, side: top}
+          - {id: out, side: bottom}
+      - id: end
+        kind: end
+        label: 结束
+        ports:
+          - {id: in, side: top}
+    edges:
+      - {id: e1, from: {node: start, port: out}, to: {node: validate, port: in}}
+      - {id: e2, from: {node: validate, port: out}, to: {node: commit, port: in}}
+      - {id: e3, from: {node: commit, port: out}, to: {node: end, port: in}}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: billing_call
+    kind: subflow
+    ref: billing
+    label: 计费
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: billing_call, port: in}}
+  - {id: e2, from: {node: billing_call, port: out}, to: {node: end, port: in}}

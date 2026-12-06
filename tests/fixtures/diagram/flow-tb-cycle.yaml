@@ -1,0 +1,16 @@
+schema: diagram/v1
+kind: flowchart
+title: TB cycle
+direction: TB
+nodes:
+  - {id: s, kind: start, label: 开始, ports: [{id: out, side: bottom}]}
+  - {id: a, kind: process, label: A, ports: [{id: in, side: top}, {id: out, side: bottom}, {id: loop, side: top, order: 1}]}
+  - {id: b, kind: process, label: B, ports: [{id: in, side: top}, {id: out, side: bottom}]}
+  - {id: c, kind: decision, label: C, ports: [{id: in, side: top}, {id: "yes", side: bottom}, {id: "no", side: bottom, order: 1}]}
+  - {id: e, kind: end, label: 结束, ports: [{id: in, side: top}]}
+edges:
+  - {id: e0, from: {node: s, port: out}, to: {node: a, port: in}}
+  - {id: e1, from: {node: a, port: out}, to: {node: b, port: in}}
+  - {id: e2, from: {node: b, port: out}, to: {node: c, port: in}}
+  - {id: e3, from: {node: c, port: "no"}, to: {node: a, port: loop}, label: 否}
+  - {id: e4, from: {node: c, port: "yes"}, to: {node: e, port: in}, label: 是}

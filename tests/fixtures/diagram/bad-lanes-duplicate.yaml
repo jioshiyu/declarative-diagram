@@ -1,0 +1,16 @@
+schema: diagram/v1
+kind: flowchart
+title: 重复泳道成员
+direction: TB
+lanes:
+  - {id: a, label: A, nodes: [start, end]}
+  - {id: b, label: B, nodes: [end]}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+  - id: end
+    kind: end
+    label: 结束
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: end, port: in}}

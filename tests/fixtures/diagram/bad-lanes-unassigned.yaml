@@ -1,0 +1,15 @@
+schema: diagram/v1
+kind: flowchart
+title: 漏分配泳道
+direction: TB
+lanes:
+  - {id: customer, label: 客户, nodes: [start]}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+  - id: end
+    kind: end
+    label: 结束
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: end, port: in}}

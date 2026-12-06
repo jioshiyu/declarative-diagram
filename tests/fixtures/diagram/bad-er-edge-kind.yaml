@@ -1,0 +1,13 @@
+schema: diagram/v1
+kind: er
+notation: chen
+title: 陈氏图里实体直连实体
+nodes:
+  - id: student
+    kind: entity
+    label: 学生
+  - id: course
+    kind: entity
+    label: 课程
+edges:
+  - {id: r1, from: {node: student}, to: {node: course}, kind: relationship}

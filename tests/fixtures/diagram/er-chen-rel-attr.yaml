@@ -1,0 +1,25 @@
+schema: diagram/v1
+kind: er
+notation: chen
+direction: LR
+title: 联系属性
+nodes:
+  - id: customer
+    kind: entity
+    label: 客户
+    attributes:
+      - {name: 客户号, key: true, slot: 0}
+      - {name: 姓名, slot: 1}
+  - id: order
+    kind: entity
+    label: 订单
+    attributes:
+      - {name: 订单号, key: true, slot: 0}
+  - id: place
+    kind: relationship
+    label: 下单
+    attributes:
+      - {name: 下单时间, slot: 0}
+edges:
+  - {id: r1, from: {node: customer}, to: {node: place}, kind: relationship, cardinality: {from: "1", to: "N"}}
+  - {id: r2, from: {node: place}, to: {node: order}, kind: relationship, cardinality: {from: "N", to: "1"}}

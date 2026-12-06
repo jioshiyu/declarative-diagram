@@ -1,0 +1,96 @@
+schema: diagram/v1
+kind: flowchart
+title: 嵌套子流程
+direction: TB
+subgraphs:
+  billing:
+    schema: diagram/v1
+    kind: flowchart
+    title: 计费内部
+    interface:
+      in: {node: validate, port: in}
+      out: {node: commit, port: out}
+    subgraphs:
+      tax:
+        schema: diagram/v1
+        kind: flowchart
+        title: 计税内部
+        interface:
+          in: {node: calc, port: in}
+          out: {node: calc, port: out}
+        nodes:
+          - id: start
+            kind: start
+            label: 开始
+            ports:
+              - {id: out, side: bottom}
+          - id: calc
+            kind: process
+            label: 计税
+            ports:
+              - {id: in, side: top}
+              - {id: out, side: bottom}
+          - id: end
+            kind: end
+            label: 结束
+            ports:
+              - {id: in, side: top}
+        edges:
+          - {id: e1, from: {node: start, port: out}, to: {node: calc, port: in}}
+          - {id: e2, from: {node: calc, port: out}, to: {node: end, port: in}}
+    nodes:
+      - id: start
+        kind: start
+        label: 开始
+        ports:
+          - {id: out, side: bottom}
+      - id: validate
+        kind: process
+        label: 校验
+        ports:
+          - {id: in, side: top}
+          - {id: out, side: bottom}
+      - id: tax_call
+        kind: subflow
+        ref: tax
+        label: 计税
+        ports:
+          - {id: in, side: top}
+          - {id: out, side: bottom}
+      - id: commit
+        kind: process
+        label: 入账
+        ports:
+          - {id: in, side: top}
+          - {id: out, side: bottom}
+      - id: end
+        kind: end
+        label: 结束
+        ports:
+          - {id: in, side: top}
+    edges:
+      - {id: e1, from: {node: start, port: out}, to: {node: validate, port: in}}
+      - {id: e2, from: {node: validate, port: out}, to: {node: tax_call, port: in}}
+      - {id: e3, from: {node: tax_call, port: out}, to: {node: commit, port: in}}
+      - {id: e4, from: {node: commit, port: out}, to: {node: end, port: in}}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: billing_call
+    kind: subflow
+    ref: billing
+    label: 计费
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: billing_call, port: in}}
+  - {id: e2, from: {node: billing_call, port: out}, to: {node: end, port: in}}

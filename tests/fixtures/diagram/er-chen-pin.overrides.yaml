@@ -1,0 +1,4 @@
+schema: diagram-overrides/v1
+# 把 student 下移 80px；两条属性椭圆与连接线必须一起走。
+pins:
+  student: {x: 40, y: 300}

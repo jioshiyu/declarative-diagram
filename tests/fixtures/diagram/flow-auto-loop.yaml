@@ -1,0 +1,16 @@
+schema: diagram/v1
+kind: flowchart
+title: 自动端口回边
+direction: TB
+nodes:
+  - {id: start, kind: start, label: 开始}
+  - {id: check, kind: decision, label: "通过?"}
+  - {id: a, kind: process, label: 通过处理}
+  - {id: b, kind: process, label: 退回处理}
+  - {id: end, kind: end, label: 结束}
+edges:
+  - {id: e1, from: {node: start}, to: {node: check}}
+  - {id: e2, from: {node: check}, to: {node: a}, label: 是}
+  - {id: e3, from: {node: check}, to: {node: b}, label: 否}
+  - {id: e4, from: {node: a}, to: {node: end}}
+  - {id: e5, from: {node: b}, to: {node: check}}

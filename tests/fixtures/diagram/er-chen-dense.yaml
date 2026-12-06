@@ -1,0 +1,29 @@
+schema: diagram/v1
+kind: er
+notation: chen
+title: 属性密度阈值
+direction: LR
+nodes:
+  - id: a
+    kind: entity
+    label: 实体A
+    attributes:
+      - {name: 甲, key: true, slot: 0}
+      - {name: 乙, slot: 1}
+      - {name: 丙, slot: 2}
+      - {name: 丁, slot: 3}
+      - {name: 戊, slot: 4}
+      - {name: 己, slot: 5}
+      - {name: 庚, slot: 6}
+  - id: b
+    kind: entity
+    label: 实体B
+    attributes:
+      - {name: 辛, key: true, slot: 0}
+      - {name: 壬, slot: 1}
+  - id: r
+    kind: relationship
+    label: 关联
+edges:
+  - {id: r1, from: {node: a}, to: {node: r}, kind: participation, cardinality: {from: "1"}}
+  - {id: r2, from: {node: b}, to: {node: r}, kind: participation, cardinality: {from: "N"}}

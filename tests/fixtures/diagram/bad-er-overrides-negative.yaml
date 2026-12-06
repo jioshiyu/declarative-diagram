@@ -1,0 +1,4 @@
+schema: diagram-overrides/v1
+# pin 太靠上，属性椭圆会被推出画布（y<0），必须判红而不是裁掉。
+pins:
+  student: {x: 10, y: 10}

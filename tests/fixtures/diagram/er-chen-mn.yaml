@@ -1,0 +1,24 @@
+schema: diagram/v1
+kind: er
+notation: chen
+title: 学生选课
+direction: LR
+nodes:
+  - id: student
+    kind: entity
+    label: 学生
+    attributes:
+      - {name: 学号, key: true, slot: 0}
+      - {name: 姓名, slot: 1}
+  - id: course
+    kind: entity
+    label: 课程
+    attributes:
+      - {name: 课程号, key: true, slot: 0}
+      - {name: 课程名, slot: 1}
+  - id: take
+    kind: relationship
+    label: 选修
+edges:
+  - {id: r1, from: {node: student}, to: {node: take}, kind: participation, cardinality: {from: m}}
+  - {id: r2, from: {node: course}, to: {node: take}, kind: participation, cardinality: {from: n}}

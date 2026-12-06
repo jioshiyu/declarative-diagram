@@ -1,0 +1,41 @@
+schema: diagram/v1
+kind: flowchart
+title: 自下而上单回边
+direction: BT
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: top}
+  - id: a
+    kind: process
+    label: 准备
+    ports:
+      - {id: in, side: bottom}
+      - {id: out, side: top}
+  - id: b
+    kind: process
+    label: 重试
+    ports:
+      - {id: in, side: bottom}
+      - {id: out, side: top}
+      - {id: loop, side: top, order: 1}
+  - id: check
+    kind: decision
+    label: 通过?
+    ports:
+      - {id: in, side: bottom}
+      - {id: "yes", side: bottom, order: 1}
+      - {id: "no", side: top}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: bottom}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: a, port: in}}
+  - {id: e2, from: {node: a, port: out}, to: {node: b, port: in}}
+  - {id: e3, from: {node: b, port: out}, to: {node: check, port: in}}
+  - {id: e4, from: {node: check, port: "yes"}, to: {node: b, port: loop}, label: 否}
+  - {id: e5, from: {node: check, port: "no"}, to: {node: end, port: in}, label: 是}

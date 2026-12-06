@@ -1,0 +1,35 @@
+schema: diagram/v1
+kind: flowchart
+title: 自定义间距
+direction: TB
+constraints:
+  spacing:
+    node: 80
+    layer: 160
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: input
+    kind: io
+    label: 输入数据
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: process
+    kind: process
+    label: 处理数据
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: input, port: in}}
+  - {id: e2, from: {node: input, port: out}, to: {node: process, port: in}}
+  - {id: e3, from: {node: process, port: out}, to: {node: end, port: in}}

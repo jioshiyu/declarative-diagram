@@ -1,0 +1,44 @@
+schema: diagram/v1
+kind: flowchart
+title: 汇合端口重排（未优化）
+direction: TB
+constraints:
+  lineJumps: true
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports: [{id: out, side: bottom}]
+  - id: check
+    kind: decision
+    label: 合并?
+    ports:
+      - {id: in, side: top}
+      - {id: "yes", side: bottom}
+      - {id: "no", side: right}
+  - id: a
+    kind: process
+    label: 路径 A
+    ports: [{id: in, side: top}, {id: out, side: bottom}]
+  - id: b
+    kind: process
+    label: 路径 B
+    ports: [{id: in, side: top}, {id: out, side: bottom}]
+  - id: merge
+    kind: process
+    label: 汇合
+    ports:
+      - {id: in, side: top}
+      - {id: in_alt, side: right}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports: [{id: in, side: top}]
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: check, port: in}}
+  - {id: e2, from: {node: check, port: "yes"}, to: {node: a, port: in}, label: 是}
+  - {id: e3, from: {node: check, port: "no"}, to: {node: b, port: in}, label: 否}
+  - {id: e4, from: {node: a, port: out}, to: {node: merge, port: in_alt}}
+  - {id: e5, from: {node: b, port: out}, to: {node: merge, port: in}}
+  - {id: e6, from: {node: merge, port: out}, to: {node: end, port: in}}

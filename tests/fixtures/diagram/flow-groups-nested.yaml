@@ -1,0 +1,32 @@
+schema: diagram/v1
+kind: flowchart
+title: 嵌套视觉分组
+direction: TB
+groups:
+  - id: outer
+    label: 外层
+    nodes: [start]
+  - id: inner
+    label: 内层
+    parent: outer
+    nodes: [process]
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: process
+    kind: process
+    label: 处理
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: process, port: in}}
+  - {id: e2, from: {node: process, port: out}, to: {node: end, port: in}}

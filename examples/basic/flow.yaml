@@ -1,0 +1,17 @@
+schema: diagram/v1
+kind: flowchart
+title: Order intake
+direction: TB
+nodes:
+  - {id: start, kind: start, label: Start}
+  - {id: validate, kind: process, label: Validate order}
+  - {id: decide, kind: decision, label: "Valid?"}
+  - {id: ship, kind: process, label: Ship}
+  - {id: reject, kind: end, label: Reject}
+  - {id: done, kind: end, label: Done}
+edges:
+  - {id: e1, from: {node: start}, to: {node: validate}}
+  - {id: e2, from: {node: validate}, to: {node: decide}}
+  - {id: e3, from: {node: decide}, to: {node: ship}, label: "yes"}
+  - {id: e4, from: {node: decide}, to: {node: reject}, label: "no"}
+  - {id: e5, from: {node: ship}, to: {node: done}}

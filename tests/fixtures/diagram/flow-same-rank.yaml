@@ -1,0 +1,34 @@
+schema: diagram/v1
+kind: flowchart
+title: 同层对齐
+direction: TB
+constraints:
+  sameRank:
+    - [a, b]
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: a
+    kind: process
+    label: A
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: right}
+  - id: b
+    kind: process
+    label: B
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: a, port: in}}
+  - {id: e2, from: {node: a, port: out}, to: {node: b, port: in}}
+  - {id: e3, from: {node: b, port: out}, to: {node: end, port: in}}

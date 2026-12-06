@@ -1,0 +1,40 @@
+schema: diagram/v1
+kind: flowchart
+title: 判断分支标签重复
+direction: TB
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: check
+    kind: decision
+    label: 合法?
+    ports:
+      - {id: in, side: top}
+      - {id: a, side: bottom}
+      - {id: b, side: right}
+  - id: ok
+    kind: process
+    label: 通过
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: fail
+    kind: process
+    label: 拒绝
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: check, port: in}}
+  - {id: e2, from: {node: check, port: a}, to: {node: ok, port: in}, label: 是}
+  - {id: e3, from: {node: check, port: b}, to: {node: fail, port: in}, label: 是}
+  - {id: e4, from: {node: ok, port: out}, to: {node: end, port: in}}
+  - {id: e5, from: {node: fail, port: out}, to: {node: end, port: in}}

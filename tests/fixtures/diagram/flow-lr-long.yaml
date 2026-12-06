@@ -1,0 +1,31 @@
+schema: diagram/v1
+kind: flowchart
+title: 横向长流程
+direction: LR
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: right}
+  - id: a
+    kind: process
+    label: 第一步
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: right}
+  - id: b
+    kind: process
+    label: 第二步
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: right}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: left}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: a, port: in}}
+  - {id: e2, from: {node: a, port: out}, to: {node: b, port: in}}
+  - {id: e3, from: {node: b, port: out}, to: {node: end, port: in}}

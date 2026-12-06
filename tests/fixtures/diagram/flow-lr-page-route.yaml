@@ -1,0 +1,48 @@
+schema: diagram/v1
+kind: flowchart
+title: 横向跨栏多边
+direction: LR
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: right}
+  - id: check
+    kind: decision
+    label: 走哪条
+    ports:
+      - {id: in, side: left}
+      - {id: "yes", side: right, order: 0}
+      - {id: "no", side: right, order: 1}
+  - id: a
+    kind: process
+    label: 处理 A
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: right}
+  - id: b
+    kind: process
+    label: 处理 B
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: right}
+  - id: merge
+    kind: process
+    label: 合并
+    ports:
+      - {id: in_a, side: left, order: 0}
+      - {id: in_b, side: left, order: 1}
+      - {id: out, side: right}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: left}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: check, port: in}}
+  - {id: e2, from: {node: check, port: "yes"}, to: {node: a, port: in}, label: "是"}
+  - {id: e3, from: {node: check, port: "no"}, to: {node: b, port: in}, label: "否"}
+  - {id: e4, from: {node: a, port: out}, to: {node: merge, port: in_a}}
+  - {id: e5, from: {node: b, port: out}, to: {node: merge, port: in_b}}
+  - {id: e6, from: {node: merge, port: out}, to: {node: end, port: in}}

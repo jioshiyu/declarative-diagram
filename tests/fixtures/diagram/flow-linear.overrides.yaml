@@ -1,0 +1,9 @@
+schema: diagram-overrides/v1
+# 与 flow-linear.yaml 配套：把 process 钉到右侧，并让 e2 经过人工拐点。
+pins:
+  process: {x: 300, y: 236}
+waypoints:
+  e2:
+    - [72, 200]
+    - [360, 200]
+locked: [process, e2]

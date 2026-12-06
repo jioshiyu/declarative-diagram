@@ -1,0 +1,13 @@
+schema: diagram/v1
+kind: flowchart
+direction: TB
+title: ISO 文档与准备
+nodes:
+  - {id: start, kind: start, label: 开始, ports: [{id: out, side: bottom}]}
+  - {id: doc, kind: document, label: 生成报表, ports: [{id: in, side: top}, {id: out, side: bottom}]}
+  - {id: prep, kind: preparation, label: 准备数据, ports: [{id: in, side: top}, {id: out, side: bottom}]}
+  - {id: end, kind: end, label: 结束, ports: [{id: in, side: top}]}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: doc, port: in}}
+  - {id: e2, from: {node: doc, port: out}, to: {node: prep, port: in}}
+  - {id: e3, from: {node: prep, port: out}, to: {node: end, port: in}}

@@ -1,0 +1,13 @@
+schema: diagram/v1
+kind: er
+notation: crowfoot
+title: notation 拼写错误
+nodes:
+  - id: customer
+    kind: entity
+    label: 客户
+  - id: order
+    kind: entity
+    label: 订单
+edges:
+  - {id: r1, from: {node: customer}, to: {node: order}, kind: relationship, cardinality: {from: "1", to: "N"}}

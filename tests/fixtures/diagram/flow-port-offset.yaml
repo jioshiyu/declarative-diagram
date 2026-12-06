@@ -1,0 +1,27 @@
+schema: diagram/v1
+kind: flowchart
+title: 端口像素锚点
+direction: TB
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      # 单端口不写 offset：布局层按 0.5 自动均分。
+      - {id: out, side: bottom}
+  - id: process
+    kind: process
+    label: 处理数据
+    sizeHint: {w: 140, h: 60}
+    ports:
+      # 上下各一个端口；用 offset 钉在 30% / 80% 宽度处，验证 FIXED_POS。
+      - {id: in, side: top, offset: 0.3}
+      - {id: out, side: bottom, offset: 0.8}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: process, port: in}}
+  - {id: e2, from: {node: process, port: out}, to: {node: end, port: in}}

@@ -1,0 +1,160 @@
+{
+  "elements": [
+    {
+      "box": [
+        100,
+        84,
+        0,
+        64
+      ],
+      "edge_id": "e1",
+      "id": "edge:e1",
+      "kind": "edge",
+      "label": null,
+      "points": [
+        [
+          100,
+          84
+        ],
+        [
+          100,
+          148
+        ]
+      ]
+    },
+    {
+      "box": [
+        100,
+        200,
+        0,
+        64
+      ],
+      "edge_id": "e2",
+      "id": "edge:e2",
+      "kind": "edge",
+      "label": null,
+      "points": [
+        [
+          100,
+          200
+        ],
+        [
+          100,
+          264
+        ]
+      ]
+    },
+    {
+      "box": [
+        100,
+        316,
+        0,
+        64
+      ],
+      "edge_id": "e3",
+      "id": "edge:e3",
+      "kind": "edge",
+      "label": null,
+      "points": [
+        [
+          100,
+          316
+        ],
+        [
+          100,
+          380
+        ]
+      ]
+    },
+    {
+      "box": [
+        55.0,
+        40.0,
+        90.0,
+        44.0
+      ],
+      "id": "node:start",
+      "kind": "node",
+      "label": "开始",
+      "node_id": "start",
+      "text": [
+        {
+          "text": "开始",
+          "x": 100.0,
+          "y": 62.0
+        }
+      ]
+    },
+    {
+      "box": [
+        40.0,
+        148.0,
+        120.0,
+        52.0
+      ],
+      "id": "node:input",
+      "kind": "node",
+      "label": "输入数据",
+      "node_id": "input",
+      "text": [
+        {
+          "text": "输入数据",
+          "x": 100.0,
+          "y": 174.0
+        }
+      ]
+    },
+    {
+      "box": [
+        40.0,
+        264.0,
+        120.0,
+        52.0
+      ],
+      "id": "node:process",
+      "kind": "node",
+      "label": "处理数据",
+      "node_id": "process",
+      "text": [
+        {
+          "text": "处理数据",
+          "x": 100.0,
+          "y": 290.0
+        }
+      ]
+    },
+    {
+      "box": [
+        55.0,
+        380.0,
+        90.0,
+        44.0
+      ],
+      "id": "node:end",
+      "kind": "node",
+      "label": "结束",
+      "node_id": "end",
+      "text": [
+        {
+          "text": "结束",
+          "x": 100.0,
+          "y": 402.0
+        }
+      ]
+    }
+  ],
+  "page": {
+    "count": 1,
+    "height": 452,
+    "index": 1,
+    "margin": 28,
+    "viewBox": [
+      0,
+      0,
+      188,
+      452
+    ],
+    "width": 188
+  },
+  "schema": "diagram-scene/v1"
+}

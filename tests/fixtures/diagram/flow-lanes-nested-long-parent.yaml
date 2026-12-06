@@ -1,0 +1,43 @@
+schema: diagram/v1
+kind: flowchart
+title: 嵌套泳道长父标题
+direction: TB
+lanes:
+  - {id: customer, label: 客户与会员统一受理以及材料初审和异常转交与人工复核和最终归档的服务侧}
+  - {id: vip, label: 会员, parent: customer, nodes: [start, submit]}
+  - {id: normal, label: 普通, parent: customer, nodes: [check]}
+  - {id: service, label: 服务侧, nodes: [approve, end]}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: submit
+    kind: process
+    label: 提交
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: check
+    kind: process
+    label: 审核
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: approve
+    kind: process
+    label: 批准
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: submit, port: in}}
+  - {id: e2, from: {node: submit, port: out}, to: {node: check, port: in}}
+  - {id: e3, from: {node: check, port: out}, to: {node: approve, port: in}}
+  - {id: e4, from: {node: approve, port: out}, to: {node: end, port: in}}

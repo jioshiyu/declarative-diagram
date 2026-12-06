@@ -1,0 +1,43 @@
+schema: diagram/v1
+kind: flowchart
+title: 横向嵌套泳道
+direction: LR
+lanes:
+  - {id: front, label: 前台}
+  - {id: vip, label: 会员, parent: front, nodes: [start, check]}
+  - {id: normal, label: 普通, parent: front, nodes: [submit]}
+  - {id: back, label: 后台, nodes: [approve, end]}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: right}
+  - id: submit
+    kind: process
+    label: 提交
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: right}
+  - id: check
+    kind: process
+    label: 审核
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: right}
+  - id: approve
+    kind: process
+    label: 批准
+    ports:
+      - {id: in, side: left}
+      - {id: out, side: right}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: left}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: submit, port: in}}
+  - {id: e2, from: {node: submit, port: out}, to: {node: check, port: in}}
+  - {id: e3, from: {node: check, port: out}, to: {node: approve, port: in}}
+  - {id: e4, from: {node: approve, port: out}, to: {node: end, port: in}}

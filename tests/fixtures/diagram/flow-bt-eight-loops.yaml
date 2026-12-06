@@ -1,0 +1,520 @@
+schema: diagram/v1
+kind: flowchart
+title: BT 8 环
+direction: BT
+nodes:
+- id: start
+  kind: start
+  label: 开始
+  ports:
+  - id: out
+    side: top
+- id: input
+  kind: io
+  label: 输入
+  ports:
+  - id: in
+    side: bottom
+  - id: out
+    side: top
+- id: p1
+  kind: process
+  label: 处理
+  ports:
+  - id: in
+    side: bottom
+  - id: out
+    side: top
+  - id: loop1
+    side: top
+    order: 1
+  - id: loop2
+    side: top
+    order: 2
+  - id: loop3
+    side: top
+    order: 3
+  - id: loop4
+    side: top
+    order: 4
+  - id: loop5
+    side: top
+    order: 5
+  - id: loop6
+    side: top
+    order: 6
+  - id: loop7
+    side: top
+    order: 7
+  - id: loop8
+    side: top
+    order: 8
+- id: c1
+  kind: decision
+  label: 1关?
+  ports:
+  - id: in
+    side: bottom
+  - id: 'yes'
+    side: top
+  - id: 'no'
+    side: right
+- id: r1
+  kind: process
+  label: 重试1
+  ports:
+  - id: in
+    side: left
+  - id: out
+    side: bottom
+- id: p2
+  kind: process
+  label: 处理2
+  ports:
+  - id: in
+    side: bottom
+  - id: out
+    side: top
+- id: c2
+  kind: decision
+  label: 2关?
+  ports:
+  - id: in
+    side: bottom
+  - id: 'yes'
+    side: top
+  - id: 'no'
+    side: right
+- id: r2
+  kind: process
+  label: 重试2
+  ports:
+  - id: in
+    side: left
+  - id: out
+    side: bottom
+- id: p3
+  kind: process
+  label: 处理3
+  ports:
+  - id: in
+    side: bottom
+  - id: out
+    side: top
+- id: c3
+  kind: decision
+  label: 3关?
+  ports:
+  - id: in
+    side: bottom
+  - id: 'yes'
+    side: top
+  - id: 'no'
+    side: right
+- id: r3
+  kind: process
+  label: 重试3
+  ports:
+  - id: in
+    side: left
+  - id: out
+    side: bottom
+- id: p4
+  kind: process
+  label: 处理4
+  ports:
+  - id: in
+    side: bottom
+  - id: out
+    side: top
+- id: c4
+  kind: decision
+  label: 4关?
+  ports:
+  - id: in
+    side: bottom
+  - id: 'yes'
+    side: top
+  - id: 'no'
+    side: right
+- id: r4
+  kind: process
+  label: 重试4
+  ports:
+  - id: in
+    side: left
+  - id: out
+    side: bottom
+- id: p5
+  kind: process
+  label: 处理5
+  ports:
+  - id: in
+    side: bottom
+  - id: out
+    side: top
+- id: c5
+  kind: decision
+  label: 5关?
+  ports:
+  - id: in
+    side: bottom
+  - id: 'yes'
+    side: top
+  - id: 'no'
+    side: right
+- id: r5
+  kind: process
+  label: 重试5
+  ports:
+  - id: in
+    side: left
+  - id: out
+    side: bottom
+- id: p6
+  kind: process
+  label: 处理6
+  ports:
+  - id: in
+    side: bottom
+  - id: out
+    side: top
+- id: c6
+  kind: decision
+  label: 6关?
+  ports:
+  - id: in
+    side: bottom
+  - id: 'yes'
+    side: top
+  - id: 'no'
+    side: right
+- id: r6
+  kind: process
+  label: 重试6
+  ports:
+  - id: in
+    side: left
+  - id: out
+    side: bottom
+- id: p7
+  kind: process
+  label: 处理7
+  ports:
+  - id: in
+    side: bottom
+  - id: out
+    side: top
+- id: c7
+  kind: decision
+  label: 7关?
+  ports:
+  - id: in
+    side: bottom
+  - id: 'yes'
+    side: top
+  - id: 'no'
+    side: right
+- id: r7
+  kind: process
+  label: 重试7
+  ports:
+  - id: in
+    side: left
+  - id: out
+    side: bottom
+- id: p8
+  kind: process
+  label: 处理8
+  ports:
+  - id: in
+    side: bottom
+  - id: out
+    side: top
+- id: c8
+  kind: decision
+  label: 8关?
+  ports:
+  - id: in
+    side: bottom
+  - id: 'yes'
+    side: top
+  - id: 'no'
+    side: right
+- id: r8
+  kind: process
+  label: 重试8
+  ports:
+  - id: in
+    side: left
+  - id: out
+    side: bottom
+- id: end
+  kind: end
+  label: 结束
+  ports:
+  - id: in
+    side: bottom
+edges:
+- id: e1
+  from:
+    node: start
+    port: out
+  to:
+    node: input
+    port: in
+- id: e2
+  from:
+    node: input
+    port: out
+  to:
+    node: p1
+    port: in
+- id: a1
+  from:
+    node: p1
+    port: out
+  to:
+    node: c1
+    port: in
+- id: y1
+  from:
+    node: c1
+    port: 'yes'
+  to:
+    node: p2
+    port: in
+  label: 是
+- id: n1
+  from:
+    node: c1
+    port: 'no'
+  to:
+    node: r1
+    port: in
+  label: 否
+- id: l1
+  from:
+    node: r1
+    port: out
+  to:
+    node: p1
+    port: loop1
+  label: 重试
+- id: a2
+  from:
+    node: p2
+    port: out
+  to:
+    node: c2
+    port: in
+- id: y2
+  from:
+    node: c2
+    port: 'yes'
+  to:
+    node: p3
+    port: in
+  label: 是
+- id: n2
+  from:
+    node: c2
+    port: 'no'
+  to:
+    node: r2
+    port: in
+  label: 否
+- id: l2
+  from:
+    node: r2
+    port: out
+  to:
+    node: p1
+    port: loop2
+  label: 重试
+- id: a3
+  from:
+    node: p3
+    port: out
+  to:
+    node: c3
+    port: in
+- id: y3
+  from:
+    node: c3
+    port: 'yes'
+  to:
+    node: p4
+    port: in
+  label: 是
+- id: n3
+  from:
+    node: c3
+    port: 'no'
+  to:
+    node: r3
+    port: in
+  label: 否
+- id: l3
+  from:
+    node: r3
+    port: out
+  to:
+    node: p1
+    port: loop3
+  label: 重试
+- id: a4
+  from:
+    node: p4
+    port: out
+  to:
+    node: c4
+    port: in
+- id: y4
+  from:
+    node: c4
+    port: 'yes'
+  to:
+    node: p5
+    port: in
+  label: 是
+- id: n4
+  from:
+    node: c4
+    port: 'no'
+  to:
+    node: r4
+    port: in
+  label: 否
+- id: l4
+  from:
+    node: r4
+    port: out
+  to:
+    node: p1
+    port: loop4
+  label: 重试
+- id: a5
+  from:
+    node: p5
+    port: out
+  to:
+    node: c5
+    port: in
+- id: y5
+  from:
+    node: c5
+    port: 'yes'
+  to:
+    node: p6
+    port: in
+  label: 是
+- id: n5
+  from:
+    node: c5
+    port: 'no'
+  to:
+    node: r5
+    port: in
+  label: 否
+- id: l5
+  from:
+    node: r5
+    port: out
+  to:
+    node: p1
+    port: loop5
+  label: 重试
+- id: a6
+  from:
+    node: p6
+    port: out
+  to:
+    node: c6
+    port: in
+- id: y6
+  from:
+    node: c6
+    port: 'yes'
+  to:
+    node: p7
+    port: in
+  label: 是
+- id: n6
+  from:
+    node: c6
+    port: 'no'
+  to:
+    node: r6
+    port: in
+  label: 否
+- id: l6
+  from:
+    node: r6
+    port: out
+  to:
+    node: p1
+    port: loop6
+  label: 重试
+- id: a7
+  from:
+    node: p7
+    port: out
+  to:
+    node: c7
+    port: in
+- id: y7
+  from:
+    node: c7
+    port: 'yes'
+  to:
+    node: p8
+    port: in
+  label: 是
+- id: n7
+  from:
+    node: c7
+    port: 'no'
+  to:
+    node: r7
+    port: in
+  label: 否
+- id: l7
+  from:
+    node: r7
+    port: out
+  to:
+    node: p1
+    port: loop7
+  label: 重试
+- id: a8
+  from:
+    node: p8
+    port: out
+  to:
+    node: c8
+    port: in
+- id: y8
+  from:
+    node: c8
+    port: 'yes'
+  to:
+    node: end
+    port: in
+  label: 是
+- id: n8
+  from:
+    node: c8
+    port: 'no'
+  to:
+    node: r8
+    port: in
+  label: 否
+- id: l8
+  from:
+    node: r8
+    port: out
+  to:
+    node: p1
+    port: loop8
+  label: 重试

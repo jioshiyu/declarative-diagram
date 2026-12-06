@@ -1,0 +1,57 @@
+schema: diagram/v1
+kind: flowchart
+title: 分组容器布局
+direction: TB
+groups:
+  - id: intake
+    label: 受理
+    layout: container
+    nodes: [start, check]
+  - id: handle
+    label: 处理
+    layout: container
+    nodes: [a, b, merge]
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: check
+    kind: decision
+    label: 走哪边?
+    ports:
+      - {id: in, side: top}
+      - {id: "yes", side: bottom}
+      - {id: "no", side: bottom, order: 1}
+  - id: a
+    kind: process
+    label: A
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: b
+    kind: process
+    label: B
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: merge
+    kind: process
+    label: 汇合
+    ports:
+      - {id: in_a, side: top}
+      - {id: in_b, side: top, order: 1}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: check, port: in}}
+  - {id: e2, from: {node: check, port: "yes"}, to: {node: a, port: in}, label: 是}
+  - {id: e3, from: {node: check, port: "no"}, to: {node: b, port: in}, label: 否}
+  - {id: e4, from: {node: a, port: out}, to: {node: merge, port: in_a}}
+  - {id: e5, from: {node: b, port: out}, to: {node: merge, port: in_b}}
+  - {id: e6, from: {node: merge, port: out}, to: {node: end, port: in}}

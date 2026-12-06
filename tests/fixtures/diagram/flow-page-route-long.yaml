@@ -1,0 +1,48 @@
+schema: diagram/v1
+kind: flowchart
+title: 跨多页直达
+direction: TB
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: check
+    kind: decision
+    label: 怎么走
+    ports:
+      - {id: in, side: top}
+      - {id: "yes", side: bottom, order: 0}
+      - {id: "no", side: bottom, order: 1}
+  - id: a
+    kind: process
+    label: 中间 A
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: b
+    kind: process
+    label: 中间 B
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: merge
+    kind: process
+    label: 合并
+    ports:
+      - {id: in_main, side: top, order: 0}
+      - {id: in_direct, side: top, order: 1}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: check, port: in}}
+  - {id: e2, from: {node: check, port: "yes"}, to: {node: a, port: in}, label: "绕"}
+  - {id: e3, from: {node: a, port: out}, to: {node: b, port: in}}
+  - {id: e4, from: {node: b, port: out}, to: {node: merge, port: in_main}}
+  - {id: e5, from: {node: check, port: "no"}, to: {node: merge, port: in_direct}, label: "直达"}
+  - {id: e6, from: {node: merge, port: out}, to: {node: end, port: in}}

@@ -1,0 +1,20 @@
+schema: diagram/v1
+kind: flowchart
+direction: LR
+title: 横向分组断栏
+groups:
+  - id: intake
+    label: 录入
+    nodes: [start, input]
+  - id: handle
+    label: 处理
+    nodes: [process, end]
+nodes:
+  - {id: start, kind: start, label: 开始, ports: [{id: out, side: right}]}
+  - {id: input, kind: io, label: 输入, ports: [{id: in, side: left}, {id: out, side: right}]}
+  - {id: process, kind: process, label: 处理, ports: [{id: in, side: left}, {id: out, side: right}]}
+  - {id: end, kind: end, label: 结束, ports: [{id: in, side: left}]}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: input, port: in}}
+  - {id: e2, from: {node: input, port: out}, to: {node: process, port: in}}
+  - {id: e3, from: {node: process, port: out}, to: {node: end, port: in}}

@@ -1,0 +1,44 @@
+schema: diagram/v1
+kind: flowchart
+title: RL 双环共享目标
+direction: RL
+nodes:
+  - {id: start, kind: start, label: 开始, ports: [{id: out, side: left}]}
+  - {id: input, kind: io, label: 输入, ports: [{id: in, side: right}, {id: out, side: left}]}
+  - id: p1
+    kind: process
+    label: 处理
+    ports:
+      - {id: in, side: right}
+      - {id: out, side: left}
+      - {id: loop1, side: left, order: 1}
+      - {id: loop2, side: left, order: 2}
+  - id: c1
+    kind: decision
+    label: 第一关?
+    ports:
+      - {id: in, side: right}
+      - {id: "yes", side: left}
+      - {id: "no", side: bottom}
+  - {id: r1, kind: process, label: 重试一, ports: [{id: in, side: top}, {id: out, side: right}]}
+  - {id: p2, kind: process, label: 处理二, ports: [{id: in, side: right}, {id: out, side: left}]}
+  - id: c2
+    kind: decision
+    label: 第二关?
+    ports:
+      - {id: in, side: right}
+      - {id: "yes", side: left}
+      - {id: "no", side: bottom}
+  - {id: r2, kind: process, label: 重试二, ports: [{id: in, side: top}, {id: out, side: right}]}
+  - {id: end, kind: end, label: 结束, ports: [{id: in, side: right}]}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: input, port: in}}
+  - {id: e2, from: {node: input, port: out}, to: {node: p1, port: in}}
+  - {id: e3, from: {node: p1, port: out}, to: {node: c1, port: in}}
+  - {id: e4, from: {node: c1, port: "yes"}, to: {node: p2, port: in}, label: 是}
+  - {id: e5, from: {node: c1, port: "no"}, to: {node: r1, port: in}, label: 否}
+  - {id: e6, from: {node: r1, port: out}, to: {node: p1, port: loop1}}
+  - {id: e7, from: {node: p2, port: out}, to: {node: c2, port: in}}
+  - {id: e8, from: {node: c2, port: "yes"}, to: {node: end, port: in}, label: 是}
+  - {id: e9, from: {node: c2, port: "no"}, to: {node: r2, port: in}, label: 否}
+  - {id: e10, from: {node: r2, port: out}, to: {node: p1, port: loop2}}

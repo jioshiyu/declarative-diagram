@@ -1,0 +1,96 @@
+schema: diagram/v1
+kind: flowchart
+title: 子流程引用环
+direction: TB
+subgraphs:
+  a:
+    schema: diagram/v1
+    kind: flowchart
+    title: A
+    interface:
+      in: {node: pa, port: in}
+      out: {node: pa, port: out}
+    nodes:
+      - id: start
+        kind: start
+        label: 开始
+        ports:
+          - {id: out, side: bottom}
+      - id: pa
+        kind: process
+        label: A处理
+        ports:
+          - {id: in, side: top}
+          - {id: out, side: bottom}
+      - id: call_b
+        kind: subflow
+        ref: /b
+        label: 调B
+        ports:
+          - {id: in, side: top}
+          - {id: out, side: bottom}
+      - id: end
+        kind: end
+        label: 结束
+        ports:
+          - {id: in, side: top}
+    edges:
+      - {id: e1, from: {node: start, port: out}, to: {node: pa, port: in}}
+      - {id: e2, from: {node: pa, port: out}, to: {node: call_b, port: in}}
+      - {id: e3, from: {node: call_b, port: out}, to: {node: end, port: in}}
+  b:
+    schema: diagram/v1
+    kind: flowchart
+    title: B
+    interface:
+      in: {node: pb, port: in}
+      out: {node: pb, port: out}
+    nodes:
+      - id: start
+        kind: start
+        label: 开始
+        ports:
+          - {id: out, side: bottom}
+      - id: pb
+        kind: process
+        label: B处理
+        ports:
+          - {id: in, side: top}
+          - {id: out, side: bottom}
+      - id: call_a
+        kind: subflow
+        ref: /a
+        label: 调A
+        ports:
+          - {id: in, side: top}
+          - {id: out, side: bottom}
+      - id: end
+        kind: end
+        label: 结束
+        ports:
+          - {id: in, side: top}
+    edges:
+      - {id: e1, from: {node: start, port: out}, to: {node: pb, port: in}}
+      - {id: e2, from: {node: pb, port: out}, to: {node: call_a, port: in}}
+      - {id: e3, from: {node: call_a, port: out}, to: {node: end, port: in}}
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: bottom}
+  - id: a_call
+    kind: subflow
+    ref: a
+    label: 调A
+    ports:
+      - {id: in, side: top}
+      - {id: out, side: bottom}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: top}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: a_call, port: in}}
+  - {id: e2, from: {node: a_call, port: out}, to: {node: end, port: in}}

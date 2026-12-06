@@ -1,0 +1,5 @@
+schema: diagram-overrides/v1
+waypoints:
+  r1:
+    - [250, 252]
+    - [300, 300]

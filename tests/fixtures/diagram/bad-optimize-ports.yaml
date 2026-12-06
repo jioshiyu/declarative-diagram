@@ -1,0 +1,11 @@
+schema: diagram/v1
+kind: flowchart
+title: 非法 optimizePorts
+direction: TB
+constraints:
+  optimizePorts: "yes"
+nodes:
+  - {id: start, kind: start, label: 开始, ports: [{id: out, side: bottom}]}
+  - {id: end, kind: end, label: 结束, ports: [{id: in, side: top}]}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: end, port: in}}

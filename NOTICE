@@ -1,0 +1,11 @@
+declarative-diagram
+Copyright 2026 declarative-diagram contributors
+
+This product includes software developed by the Eclipse Foundation:
+  - elkjs 0.12.2, licensed under EPL-2.0 OR GPL-3.0-or-later.
+    elkjs is an external npm runtime dependency and is not redistributed in
+    this repository or in the Python wheel.
+
+Text measurement uses fonts installed on the host. Microsoft YaHei and SimHei
+are proprietary fonts and are not redistributed. Noto Sans CJK is available
+under the SIL Open Font License 1.1 from its respective authors.

@@ -1,0 +1,7 @@
+schema: diagram-overrides/v1
+# r1 是 student→take；人工拐点绕到联系菱形下方再回来。
+waypoints:
+  r1:
+    - [250, 252]
+    - [250, 300]
+    - [350, 300]

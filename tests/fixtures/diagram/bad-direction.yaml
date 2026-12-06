@@ -1,0 +1,17 @@
+schema: diagram/v1
+kind: flowchart
+title: 不支持的布局方向
+direction: SIDEWAYS
+nodes:
+  - id: start
+    kind: start
+    label: 开始
+    ports:
+      - {id: out, side: left}
+  - id: end
+    kind: end
+    label: 结束
+    ports:
+      - {id: in, side: right}
+edges:
+  - {id: e1, from: {node: start, port: out}, to: {node: end, port: in}}

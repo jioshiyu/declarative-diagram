@@ -1,0 +1,24 @@
+schema: diagram/v1
+kind: er
+notation: chen
+title: Student enrollment
+direction: LR
+nodes:
+  - id: student
+    kind: entity
+    label: Student
+    attributes:
+      - {name: student_id, key: true, slot: 0}
+      - {name: name, slot: 1}
+  - id: course
+    kind: entity
+    label: Course
+    attributes:
+      - {name: course_id, key: true, slot: 0}
+      - {name: title, slot: 1}
+  - id: enroll
+    kind: relationship
+    label: Enrolls
+edges:
+  - {id: r1, from: {node: student}, to: {node: enroll}, kind: participation, cardinality: {from: m}}
+  - {id: r2, from: {node: course}, to: {node: enroll}, kind: participation, cardinality: {from: n}}
