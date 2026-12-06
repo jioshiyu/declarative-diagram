@@ -217,7 +217,8 @@ regressions are checked through the IR, the scene model and the rendered SVG.
 - [Examples](examples/): basic flow, Chen/Crow's Foot ER, a business-shaped
   reimbursement process, and process/schema acceptance examples.
 - [Contributing](CONTRIBUTING.md): test-first slices and design rules.
-- [User trial kit](trials/README.md): a 30–45 minute usability protocol.
+- [User trial kit](trials/README.md): a 30–45 minute usability protocol
+  (send [participant-packet.md](trials/participant-packet.md) to participants).
 
 
 ## License

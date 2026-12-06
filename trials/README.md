@@ -31,6 +31,9 @@ new user gets stuck, not to prove the engine works.
 3. [Task 3: ER diagram](task-3-er.md)
 4. [Report form](report.md)
 
+To send a participant a single file, use [participant-packet.md](participant-packet.md).
+Do not send the answer key from the private workbench.
+
 ## Success is not "no errors"
 
 A useful trial can fail. The valuable output is:
