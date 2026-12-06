@@ -1,5 +1,8 @@
 # Release checklist
 
+> Current published release: `0.1.0a0` (tag `v0.1.0a0`).
+> Pre-release install: `pip install --pre declarative-diagram`.
+
 This repository is prepared for a **tag-driven** release. Publishing is done
 from GitHub Actions with PyPI Trusted Publishing; no API token is stored in
 the repository.
