@@ -1,6 +1,7 @@
 # declarative-diagram
 
 [![ci](https://github.com/jioshiyu/declarative-diagram/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jioshiyu/declarative-diagram/actions/workflows/ci.yml)
+[![pypi](https://img.shields.io/pypi/v/declarative-diagram.svg)](https://pypi.org/project/declarative-diagram/)
 
 Describe **what the diagram means**, not where the boxes go.
 
@@ -41,6 +42,14 @@ Requirements:
 - Python 3.10+
 - Node.js 22+ and `elkjs` 0.12.x (ELK does the layered layout; it is not
   bundled in the Python wheel)
+
+From PyPI (the current `0.1.0a0` is a pre-release):
+
+```bash
+python -m pip install --pre declarative-diagram
+# or pin the exact version:
+python -m pip install declarative-diagram==0.1.0a0
+```
 
 From a checkout:
 

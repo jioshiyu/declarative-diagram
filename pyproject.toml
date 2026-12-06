@@ -31,6 +31,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/jioshiyu/declarative-diagram"
+PyPI = "https://pypi.org/project/declarative-diagram/"
 Repository = "https://github.com/jioshiyu/declarative-diagram"
 Issues = "https://github.com/jioshiyu/declarative-diagram/issues"
 
