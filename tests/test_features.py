@@ -72,6 +72,28 @@ class FeatureTest(unittest.TestCase):
             for page in payload["data"]["pages"]:
                 self.assertTrue(Path(page["out"]).is_file())
 
+    def test_negative_codes_are_specific(self):
+        rc, payload = run_json("check", str(D / "bad-missing-port.yaml"))
+        self.assertEqual(rc, 1, payload)
+        self.assertTrue(any("MODEL_EDGE_PORT_MISSING" in v
+                            for v in payload["data"]["violations"]), payload)
+        rc, payload = run_json("check", str(D / "flow-fanin-plain.yaml"))
+        self.assertEqual(rc, 1, payload)
+        self.assertTrue(any("ROUTE_EDGE_OVERLAP" in v
+                            for v in payload["data"]["violations"]), payload)
+
+    def test_diagonal_override_is_rejected(self):
+        rc, payload = run_json("check", str(D / "flow-linear.yaml"),
+                               "--overrides", str(D / "bad-overrides-diagonal.yaml"))
+        self.assertEqual(rc, 1, payload)
+        self.assertTrue(any("OVERRIDE_WAYPOINT_NOT_ORTHOGONAL" in v
+                            for v in payload["data"]["violations"]), payload)
+
+    def test_allow_dense_keeps_chen(self):
+        rc, payload = run_json("check", str(D / "er-chen-dense.yaml"), "--allow-dense")
+        self.assertEqual(rc, 0, payload)
+        self.assertEqual(payload["data"]["notation"], "chen")
+
     def test_page_args_are_exclusive(self):
         with tempfile.TemporaryDirectory() as td:
             p = run("render", str(D / "flow-page-route.yaml"), "--page-height", "230",
