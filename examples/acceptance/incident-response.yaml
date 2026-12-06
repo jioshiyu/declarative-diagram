@@ -1,0 +1,22 @@
+schema: diagram/v1
+kind: flowchart
+title: Incident response
+direction: TB
+nodes:
+  - {id: start, kind: start, label: Alert}
+  - {id: triage, kind: process, label: Triage}
+  - {id: real, kind: decision, label: "Real incident?"}
+  - {id: mitigate, kind: process, label: Mitigate impact}
+  - {id: resolve, kind: process, label: Resolve and verify}
+  - {id: postmortem, kind: process, label: Postmortem}
+  - {id: close, kind: process, label: Close as false alarm}
+  - {id: end, kind: end, label: Closed}
+edges:
+  - {id: e1, from: {node: start}, to: {node: triage}}
+  - {id: e2, from: {node: triage}, to: {node: real}}
+  - {id: e3, from: {node: real}, to: {node: mitigate}, label: "yes"}
+  - {id: e4, from: {node: real}, to: {node: close}, label: "no"}
+  - {id: e5, from: {node: mitigate}, to: {node: resolve}}
+  - {id: e6, from: {node: resolve}, to: {node: postmortem}}
+  - {id: e7, from: {node: postmortem}, to: {node: end}}
+  - {id: e8, from: {node: close}, to: {node: end}}

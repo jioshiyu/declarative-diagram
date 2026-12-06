@@ -1,0 +1,26 @@
+schema: diagram/v1
+kind: flowchart
+title: HTTP request lifecycle
+direction: LR
+nodes:
+  - {id: start, kind: start, label: Request}
+  - {id: parse, kind: process, label: Parse URL}
+  - {id: cache, kind: decision, label: "Cache hit?"}
+  - {id: dns, kind: process, label: Resolve DNS}
+  - {id: tcp, kind: process, label: Open TCP connection}
+  - {id: tls, kind: process, label: TLS handshake}
+  - {id: send, kind: process, label: Send HTTP request}
+  - {id: handle, kind: process, label: Server handles request}
+  - {id: render, kind: process, label: Render response}
+  - {id: end, kind: end, label: Response}
+edges:
+  - {id: e1, from: {node: start}, to: {node: parse}}
+  - {id: e2, from: {node: parse}, to: {node: cache}}
+  - {id: e3, from: {node: cache}, to: {node: render}, label: "yes"}
+  - {id: e4, from: {node: cache}, to: {node: dns}, label: "no"}
+  - {id: e5, from: {node: dns}, to: {node: tcp}}
+  - {id: e6, from: {node: tcp}, to: {node: tls}}
+  - {id: e7, from: {node: tls}, to: {node: send}}
+  - {id: e8, from: {node: send}, to: {node: handle}}
+  - {id: e9, from: {node: handle}, to: {node: render}}
+  - {id: e10, from: {node: render}, to: {node: end}}

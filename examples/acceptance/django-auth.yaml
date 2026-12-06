@@ -1,0 +1,29 @@
+schema: diagram/v1
+kind: er
+notation: crowsfoot
+title: Django auth tables
+direction: LR
+nodes:
+  - id: auth_user
+    kind: entity
+    label: auth_user
+    attributes:
+      - {name: id, key: true}
+      - {name: username}
+      - {name: email}
+  - id: auth_group
+    kind: entity
+    label: auth_group
+    attributes:
+      - {name: id, key: true}
+      - {name: name}
+  - id: auth_permission
+    kind: entity
+    label: auth_permission
+    attributes:
+      - {name: id, key: true}
+      - {name: codename}
+      - {name: name}
+edges:
+  - {id: r1, from: {node: auth_user}, to: {node: auth_group}, kind: participation, cardinality: {from: "M", to: "N"}}
+  - {id: r2, from: {node: auth_group}, to: {node: auth_permission}, kind: participation, cardinality: {from: "M", to: "N"}}

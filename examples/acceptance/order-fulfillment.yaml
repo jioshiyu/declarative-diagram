@@ -1,0 +1,22 @@
+schema: diagram/v1
+kind: flowchart
+title: Order fulfillment
+direction: LR
+nodes:
+  - {id: start, kind: start, label: Order placed}
+  - {id: payment, kind: decision, label: "Payment captured?"}
+  - {id: reserve, kind: process, label: Reserve inventory}
+  - {id: pack, kind: process, label: Pack}
+  - {id: ship, kind: process, label: Ship}
+  - {id: deliver, kind: process, label: Deliver}
+  - {id: cancel, kind: process, label: Cancel and refund}
+  - {id: end, kind: end, label: Complete}
+edges:
+  - {id: e1, from: {node: start}, to: {node: payment}}
+  - {id: e2, from: {node: payment}, to: {node: reserve}, label: "yes"}
+  - {id: e3, from: {node: payment}, to: {node: cancel}, label: "no"}
+  - {id: e4, from: {node: reserve}, to: {node: pack}}
+  - {id: e5, from: {node: pack}, to: {node: ship}}
+  - {id: e6, from: {node: ship}, to: {node: deliver}}
+  - {id: e7, from: {node: deliver}, to: {node: end}}
+  - {id: e8, from: {node: cancel}, to: {node: end}}

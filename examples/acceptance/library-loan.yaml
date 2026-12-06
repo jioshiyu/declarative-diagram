@@ -1,0 +1,20 @@
+schema: diagram/v1
+kind: flowchart
+title: Library loan
+direction: TB
+nodes:
+  - {id: start, kind: start, label: Member arrives}
+  - {id: scan, kind: process, label: Scan book}
+  - {id: available, kind: decision, label: "Available?"}
+  - {id: loan, kind: process, label: Create loan}
+  - {id: due, kind: process, label: Set due date}
+  - {id: wait, kind: process, label: Join waitlist}
+  - {id: end, kind: end, label: Done}
+edges:
+  - {id: e1, from: {node: start}, to: {node: scan}}
+  - {id: e2, from: {node: scan}, to: {node: available}}
+  - {id: e3, from: {node: available}, to: {node: loan}, label: "yes"}
+  - {id: e4, from: {node: available}, to: {node: wait}, label: "no"}
+  - {id: e5, from: {node: loan}, to: {node: due}}
+  - {id: e6, from: {node: due}, to: {node: end}}
+  - {id: e7, from: {node: wait}, to: {node: end}}

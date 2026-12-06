@@ -1,0 +1,26 @@
+schema: diagram/v1
+kind: flowchart
+title: CI pipeline
+direction: TB
+nodes:
+  - {id: start, kind: start, label: Push}
+  - {id: checkout, kind: process, label: Checkout}
+  - {id: install, kind: process, label: Install dependencies}
+  - {id: test, kind: process, label: Run tests}
+  - {id: pass, kind: decision, label: "Tests pass?"}
+  - {id: build, kind: process, label: Build artifact}
+  - {id: deploy, kind: process, label: Deploy staging}
+  - {id: smoke, kind: process, label: Smoke test}
+  - {id: notify, kind: process, label: Notify failure}
+  - {id: done, kind: end, label: Done}
+edges:
+  - {id: e1, from: {node: start}, to: {node: checkout}}
+  - {id: e2, from: {node: checkout}, to: {node: install}}
+  - {id: e3, from: {node: install}, to: {node: test}}
+  - {id: e4, from: {node: test}, to: {node: pass}}
+  - {id: e5, from: {node: pass}, to: {node: build}, label: "yes"}
+  - {id: e6, from: {node: pass}, to: {node: notify}, label: "no"}
+  - {id: e7, from: {node: build}, to: {node: deploy}}
+  - {id: e8, from: {node: deploy}, to: {node: smoke}}
+  - {id: e9, from: {node: smoke}, to: {node: done}}
+  - {id: e10, from: {node: notify}, to: {node: done}}

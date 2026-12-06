@@ -1,0 +1,38 @@
+schema: diagram/v1
+kind: er
+notation: crowsfoot
+title: Shop orders
+direction: LR
+nodes:
+  - id: customer
+    kind: entity
+    label: customer
+    attributes:
+      - {name: id, key: true}
+      - {name: email}
+  - id: order
+    kind: entity
+    label: "order"
+    attributes:
+      - {name: id, key: true}
+      - {name: customer_id}
+      - {name: status}
+  - id: order_item
+    kind: entity
+    label: order_item
+    attributes:
+      - {name: id, key: true}
+      - {name: order_id}
+      - {name: product_id}
+      - {name: quantity}
+  - id: product
+    kind: entity
+    label: product
+    attributes:
+      - {name: id, key: true}
+      - {name: sku}
+      - {name: price}
+edges:
+  - {id: r1, from: {node: customer}, to: {node: order}, kind: participation, cardinality: {from: "1", to: "N"}}
+  - {id: r2, from: {node: order}, to: {node: order_item}, kind: participation, cardinality: {from: "1", to: "N"}}
+  - {id: r3, from: {node: product}, to: {node: order_item}, kind: participation, cardinality: {from: "1", to: "N"}}

@@ -1,0 +1,26 @@
+schema: diagram/v1
+kind: flowchart
+title: OAuth 2.0 authorization code
+direction: TB
+nodes:
+  - {id: start, kind: start, label: Resource owner starts}
+  - {id: redirect, kind: process, label: Client redirects to authorization server}
+  - {id: login, kind: process, label: Authenticate resource owner}
+  - {id: consent, kind: decision, label: "Consent granted?"}
+  - {id: code, kind: process, label: Issue authorization code}
+  - {id: exchange, kind: process, label: Exchange code for token}
+  - {id: validate, kind: decision, label: "Token valid?"}
+  - {id: resource, kind: process, label: Call protected resource}
+  - {id: denied, kind: end, label: Access denied}
+  - {id: done, kind: end, label: Done}
+edges:
+  - {id: e1, from: {node: start}, to: {node: redirect}}
+  - {id: e2, from: {node: redirect}, to: {node: login}}
+  - {id: e3, from: {node: login}, to: {node: consent}}
+  - {id: e4, from: {node: consent}, to: {node: code}, label: "yes"}
+  - {id: e5, from: {node: consent}, to: {node: denied}, label: "no"}
+  - {id: e6, from: {node: code}, to: {node: exchange}}
+  - {id: e7, from: {node: exchange}, to: {node: validate}}
+  - {id: e8, from: {node: validate}, to: {node: resource}, label: "yes"}
+  - {id: e9, from: {node: validate}, to: {node: denied}, label: "invalid"}
+  - {id: e10, from: {node: resource}, to: {node: done}}
