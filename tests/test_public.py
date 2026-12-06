@@ -1,12 +1,18 @@
 """Public smoke and contract tests for the standalone package."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from support import EXAMPLES, FIXTURES, run, run_json
+
+from diagram_kit.cli import cmd_doctor
 
 FLOW = str(EXAMPLES / "basic" / "flow.yaml")
 CHEN = str(EXAMPLES / "er" / "chen.yaml")
@@ -26,6 +32,16 @@ class CliTest(unittest.TestCase):
         self.assertTrue(payload["data"]["node"])
         self.assertTrue(payload["data"]["elkjs"])
         self.assertTrue(payload["data"]["temp_writable"])
+
+    def test_doctor_explains_missing_environment(self):
+        buf = io.StringIO()
+        with patch("diagram_kit.elk.find_node", return_value=None),              patch("diagram_kit.elk.find_elkjs", return_value=None),              contextlib.redirect_stdout(buf):
+            rc = cmd_doctor(SimpleNamespace(json=True))
+        self.assertEqual(rc, 3)
+        payload = json.loads(buf.getvalue())
+        self.assertFalse(payload["ok"])
+        self.assertTrue(any("Node.js" in a for a in payload["data"]["next_actions"]))
+        self.assertTrue(any("npm install elkjs" in a for a in payload["data"]["next_actions"]))
 
     def test_check_flow(self):
         rc, payload = run_json("check", FLOW)
