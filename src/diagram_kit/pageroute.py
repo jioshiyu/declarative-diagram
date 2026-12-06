@@ -598,6 +598,18 @@ def plan_page_routes(lay: dict, plan: dict, reverse: bool = False,
                     got = alt
                     x0, y0, x1, y1 = ax0, ay0, ax1, ay1
                     label_band = tgt_band
+            # 边界附近两条水平段都可能把标签放到页带外；退到目标页也可能
+            # 仍差几像素。页级标签是后放的，允许在带内上下夹取，不能画到
+            # 页眉/页脚之外（S123：容器组 + 页级路由的 e2 曾落到 y=254）。
+            top, bottom = vis[label_band]["top"], vis[label_band]["bottom"]
+            dy = 0.0
+            if y0 < top + 4.0:
+                dy = top + 4.0 - y0
+            elif y1 > bottom - 4.0:
+                dy = bottom - 4.0 - y1
+            if dy:
+                got = {**got, "y": got["y"] + dy}
+                y0, y1 = y0 + dy, y1 + dy
             label_boxes[label_band].append((x0, y0, x1, y1))
             label = (f'<text data-edge-label="{escape(e["id"])}" '
                      f'data-page-route-label="1" '
