@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,13 +8,13 @@ version = "0.1.0a0"
 description = "Declarative flowcharts and ER diagrams: describe the model, get a routed SVG."
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{name = "declarative-diagram contributors"}]
 keywords = ["diagram", "flowchart", "er-diagram", "elk", "svg", "layout", "orthogonal-routing"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: Apache Software License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
@@ -28,6 +28,11 @@ dependencies = [
   "Pillow>=9.0",
   "fonttools>=4.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/jioshiyu/declarative-diagram"
+Repository = "https://github.com/jioshiyu/declarative-diagram"
+Issues = "https://github.com/jioshiyu/declarative-diagram/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
