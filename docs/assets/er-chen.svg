@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="826" height="420" viewBox="0 0 826 420">
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<polyline data-edge="r1" points="208.0,280.0 378.0,280.0" fill="none" stroke="#666" stroke-width="1.2"/>
+<polyline data-edge="r2" points="658.0,280.0 488.0,280.0" fill="none" stroke="#666" stroke-width="1.2"/>
+<polyline data-attr-connector="student.student_id" points="138.0,248.0 138.0,202.0" fill="none" stroke="#a0783c" stroke-width="1"/>
+<polyline data-attr-connector="student.name" points="138.0,312.0 138.0,358.0" fill="none" stroke="#a0783c" stroke-width="1"/>
+<polyline data-attr-connector="course.course_id" points="728.0,248.0 728.0,202.0" fill="none" stroke="#a0783c" stroke-width="1"/>
+<polyline data-attr-connector="course.title" points="728.0,312.0 728.0,358.0" fill="none" stroke="#a0783c" stroke-width="1"/>
+<rect data-node="student" x="68.0" y="248.0" width="140.0" height="64.0" fill="#eef6ff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="138.0" y="280.0" text-anchor="middle" font-size="14" fill="#111">Student</text>
+<polygon data-node="enroll" points="433.0,248.0 488.0,280.0 433.0,312.0 378.0,280.0" fill="#fff4e5" stroke="#9a5b13" stroke-width="1.4"/>
+<text x="433.0" y="280.0" text-anchor="middle" font-size="14" fill="#111">Enrolls</text>
+<rect data-node="course" x="658.0" y="248.0" width="140.0" height="64.0" fill="#eef6ff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="728.0" y="280.0" text-anchor="middle" font-size="14" fill="#111">Course</text>
+<ellipse data-attr="student.student_id" cx="138.0" cy="185.0" rx="43.5" ry="17.0" fill="#fffdf5" stroke="#8a6a33" stroke-width="1"/>
+<text x="138.0" y="185.0" text-anchor="middle" font-size="12" fill="#111">student_id</text>
+<line x1="108.5" y1="195.0" x2="167.5" y2="195.0" stroke="#333" stroke-width="0.8" data-decoration="1"/>
+<ellipse data-attr="student.name" cx="138.0" cy="375.0" rx="36.0" ry="17.0" fill="#fffdf5" stroke="#8a6a33" stroke-width="1"/>
+<text x="138.0" y="375.0" text-anchor="middle" font-size="12" fill="#111">name</text>
+<ellipse data-attr="course.course_id" cx="728.0" cy="185.0" rx="41.5" ry="17.0" fill="#fffdf5" stroke="#8a6a33" stroke-width="1"/>
+<text x="728.0" y="185.0" text-anchor="middle" font-size="12" fill="#111">course_id</text>
+<line x1="700.5" y1="195.0" x2="755.5" y2="195.0" stroke="#333" stroke-width="0.8" data-decoration="1"/>
+<ellipse data-attr="course.title" cx="728.0" cy="375.0" rx="36.0" ry="17.0" fill="#fffdf5" stroke="#8a6a33" stroke-width="1"/>
+<text x="728.0" y="375.0" text-anchor="middle" font-size="12" fill="#111">title</text>
+<text data-cardinality="r1" data-text-id="card:r1.from" x="255.5" y="271.0" font-size="11" fill="#555">m</text>
+<text data-cardinality="r2" data-text-id="card:r2.from" x="620.5" y="271.0" font-size="11" fill="#555">n</text>
+</g>
+</svg>

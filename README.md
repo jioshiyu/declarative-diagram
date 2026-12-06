@@ -1,0 +1,185 @@
+# declarative-diagram
+
+Describe **what the diagram means**, not where the boxes go.
+
+`declarative-diagram` turns a small YAML/JSON model into a deterministic,
+orthogonally routed SVG. The input contains nodes, ports, relations and
+semantic constraints; it contains no coordinates. Layout and routing are
+derived data.
+
+```
+diagram/v1  ->  measurement  ->  ELK layout  ->  orthogonal routing  ->  SVG
+```
+
+![Flowchart rendered from a declarative IR](docs/assets/flow.svg)
+
+Status: **alpha**. The engine is usable, tested and deterministic; the public
+API and IR may still change in minor releases.
+
+## What it does
+
+- Flowcharts: start/end, process, decision, I/O, predefined process, document,
+  preparation, subflows, loops and branches.
+- ER diagrams: Chen notation (entities, attributes, relationships, cardinality)
+  and Crow's Foot notation.
+- Orthogonal connectors only, with ports fixed to shape sides or explicit
+  offsets.
+- Layout gates: node overlap, spacing, edge/node penetration, port attachment,
+  crossings, text overflow and text/line collisions.
+- Deterministic output: the same IR and options produce byte-identical SVG.
+- Manual overrides live in a separate file: node pins, waypoints and locked
+  elements. They never pollute the logical model.
+- Multi-page rendering, grouped/swimlane layouts and external subflow files are
+  available through the same model; see `docs/` for the full IR.
+
+## Install
+
+Requirements:
+
+- Python 3.10+
+- Node.js 22+ and `elkjs` 0.12.x (ELK does the layered layout; it is not
+  bundled in the Python wheel)
+
+From a checkout:
+
+```bash
+python -m pip install -e .
+npm install
+ddiag doctor
+```
+
+`ddiag doctor` verifies Node, elkjs, fonts and the temporary directory. If
+`elkjs` lives somewhere else:
+
+```bash
+export DDIAG_ELKJS=/path/to/node_modules/elkjs
+# or: export DDIAG_ELK_HOME=/path/to/project-with-node_modules
+```
+
+On Windows PowerShell use `$env:DDIAG_ELKJS = "..."`.
+
+## Quick start
+
+`examples/basic/flow.yaml`:
+
+```yaml
+schema: diagram/v1
+kind: flowchart
+title: Order intake
+direction: TB
+nodes:
+  - {id: start, kind: start, label: Start}
+  - {id: validate, kind: process, label: Validate order}
+  - {id: decide, kind: decision, label: Valid?}
+  - {id: ship, kind: process, label: Ship}
+  - {id: reject, kind: end, label: Reject}
+  - {id: done, kind: end, label: Done}
+edges:
+  - {id: e1, from: {node: start}, to: {node: validate}, label: ""}
+  - {id: e2, from: {node: validate}, to: {node: decide}}
+  - {id: e3, from: {node: decide}, to: {node: ship}, label: "yes"}
+  - {id: e4, from: {node: decide}, to: {node: reject}, label: "no"}
+  - {id: e5, from: {node: ship}, to: {node: done}}
+```
+
+Ports are optional: when omitted, the engine derives anchors from the layout
+and records them as `auto`. Add `ports` on a node and bind `from.port` /
+`to.port` when you need a stable semantic connection point.
+
+```bash
+ddiag check examples/basic/flow.yaml
+ddiag render examples/basic/flow.yaml --out flow.svg
+ddiag scene examples/basic/flow.yaml --out flow.scene.json
+```
+
+`check` exits `0` when the model and geometry pass, `1` when a gate fails, `2`
+on usage errors and `3` when the environment is incomplete. Add `--json` to any
+command for a stable envelope:
+
+```json
+{
+  "schema": "ddiag/v1",
+  "ok": true,
+  "command": "check",
+  "data": {"ok": true, "metrics": {"orth_rate": 100.0, "crossings": 0}},
+  "errors": [],
+  "warnings": []
+}
+```
+
+## ER diagrams
+
+```bash
+ddiag render examples/er/chen.yaml --out er.svg
+ddiag render examples/er/crowsfoot.yaml --out er-cf.svg
+```
+
+Chen entities carry attributes; `key: true` marks a primary key, and
+`cardinality: {from: m, to: n}` labels participation. Crow's Foot uses table
+boxes and cardinality symbols. The notation is explicit in the IR:
+`notation: chen` or `notation: crowsfoot`.
+
+## Guarantees
+
+The engine refuses to emit a diagram that violates its geometry gates. The
+usual failure codes are visible in `data.violations` (or on stderr):
+
+| Code | Meaning |
+| --- | --- |
+| `MODEL_*` | IR is invalid (kind, endpoints, ports, decision labels, ...) |
+| `LAYOUT_*` | overlap, spacing or negative coordinates |
+| `ROUTE_*` | non-orthogonal segment, node penetration, port side mismatch, too many crossings |
+| `TEXT_*` / `LABEL_*` | text overflow, text-to-text or text-to-line collision |
+| `OVERRIDE_*` | a pin/waypoint override is invalid |
+
+A failed `render` never writes a partial SVG.
+
+## Determinism
+
+ELK runs with `randomSeed=1`, model order and fixed port positions. Two
+independent processes rendering the same input produce identical bytes. The
+test suite asserts this for representative models.
+
+## Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `DDIAG_ELKJS` | path to `node_modules/elkjs` |
+| `DDIAG_ELK_HOME` | project root containing `node_modules/elkjs` |
+| `DDIAG_NODE` | Node.js executable |
+| `DDIAG_FONT` | font file used for text measurement |
+| `DDIAG_TMP` | directory for ELK temporary files |
+
+Without a usable font, the engine falls back to heuristic widths and emits
+`W_FONT_MISSING`; install a CJK font (Noto Sans CJK, Microsoft YaHei, PingFang
+or SimHei) for accurate labels.
+
+## Development
+
+```bash
+python -m pip install -e ".[dev]"
+npm install
+pytest -q
+ruff check src tests
+```
+
+The tests use only public entry points and fixture files. Layout/routing
+regressions are checked through the IR, the scene model and the rendered SVG.
+
+## Documentation
+
+- [IR reference](docs/ir.md): nodes, ports, edges, ER, groups, subflows,
+  constraints and overrides.
+- [CLI reference](docs/cli.md): commands, options, exit codes and JSON envelope.
+- [Python API](docs/api.md): `check_path`, `render_path`, `scene_path`,
+  `render_pages_path`.
+- [Status and scope](docs/status.md): what is supported and what is not.
+- [Contributing](CONTRIBUTING.md): test-first slices and design rules.
+
+
+## License
+
+Apache-2.0. `elkjs` is an external runtime dependency under
+`EPL-2.0 OR GPL-3.0-or-later`; it is not redistributed in this repository.
+Fonts are not bundled; Microsoft YaHei and SimHei are proprietary and must not
+be redistributed. See `NOTICE`.
