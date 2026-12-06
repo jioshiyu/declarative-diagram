@@ -1,0 +1,151 @@
+schema: ddiag-fixtures/v1
+green:
+- er-chen-attr-kinds.yaml
+- er-chen-composite.yaml
+- er-chen-dense.yaml
+- er-chen-mn.yaml
+- er-chen-rel-attr.yaml
+- er-chen-weak.yaml
+- er-crowsfoot-label.yaml
+- er-crowsfoot-optional.yaml
+- er-crowsfoot.yaml
+- er-page-breaks.yaml
+- er-pages.yaml
+- external/billing.yaml
+- external/nested/inner.yaml
+- external/nested/outer.yaml
+- external/root-diamond.yaml
+- external/root-nested.yaml
+- external/root.yaml
+- flow-align.yaml
+- flow-auto-align.yaml
+- flow-auto-bt.yaml
+- flow-auto-loop.yaml
+- flow-auto-order.yaml
+- flow-auto-page-breaks.yaml
+- flow-auto-ports.yaml
+- flow-auto-rl.yaml
+- flow-auto-same-rank.yaml
+- flow-auto-spacing.yaml
+- flow-branch-loop-lr.yaml
+- flow-branch-loop.yaml
+- flow-bt-branch.yaml
+- flow-bt-eight-loops.yaml
+- flow-bt-fan-in-loops.yaml
+- flow-bt-four-loops.yaml
+- flow-bt-groups.yaml
+- flow-bt-linear.yaml
+- flow-bt-loop-groups.yaml
+- flow-bt-loop-simple.yaml
+- flow-bt-loop.yaml
+- flow-bt-three-loops.yaml
+- flow-constraints.yaml
+- flow-fanin-spread.yaml
+- flow-groups-container-nested.yaml
+- flow-groups-container.yaml
+- flow-groups-lr.yaml
+- flow-groups-nested.yaml
+- flow-groups.yaml
+- flow-iso-shapes.yaml
+- flow-lanes-bt.yaml
+- flow-lanes-long-label.yaml
+- flow-lanes-lr-long-label.yaml
+- flow-lanes-lr-overflow.yaml
+- flow-lanes-lr.yaml
+- flow-lanes-nested-long-parent.yaml
+- flow-lanes-nested-lr.yaml
+- flow-lanes-nested.yaml
+- flow-lanes-rl.yaml
+- flow-lanes.yaml
+- flow-linear.yaml
+- flow-long-label.yaml
+- flow-lr-long.yaml
+- flow-lr-page-route.yaml
+- flow-opt-ports.yaml
+- flow-order.yaml
+- flow-page-breaks-group.yaml
+- flow-page-breaks-lr.yaml
+- flow-page-breaks.yaml
+- flow-page-route-long.yaml
+- flow-page-route-multi.yaml
+- flow-page-route.yaml
+- flow-port-offset.yaml
+- flow-predefined.yaml
+- flow-rl-fan-in-loops.yaml
+- flow-rl-linear.yaml
+- flow-rl-loop-simple.yaml
+- flow-same-rank.yaml
+- flow-spacing.yaml
+- flow-subflow-groups.yaml
+- flow-subflow-inner-groups.yaml
+- flow-subflow-nested.yaml
+- flow-subflow-overlap-groups.yaml
+- flow-subflow.yaml
+- flow-tb-cycle.yaml
+red:
+  bad-decision-labels.yaml: MODEL_DECISION_LABEL_DUPLICATE
+  bad-direction.yaml: MODEL_DIRECTION_UNKNOWN
+  bad-er-attrs.yaml: MODEL_ER_ATTR_DUPLICATE
+  bad-er-edge-kind.yaml: MODEL_ER_EDGE_KIND
+  bad-er-notation.yaml: MODEL_NOTATION_UNKNOWN
+  bad-fanin-spread.yaml: MODEL_FANIN_SPREAD_INVALID
+  bad-lanes-cycle.yaml: MODEL_LANE_PARENT_CYCLE
+  bad-lanes-depth.yaml: MODEL_LANE_DEPTH
+  bad-lanes-duplicate.yaml: MODEL_LANE_MEMBER_MULTI
+  bad-lanes-parent.yaml: MODEL_LANE_PARENT_HAS_NODES
+  bad-lanes-unassigned.yaml: MODEL_LANE_UNASSIGNED
+  bad-line-jumps.yaml: MODEL_LINE_JUMPS_INVALID
+  bad-missing-port.yaml: MODEL_EDGE_PORT_MISSING
+  bad-optimize-ports.yaml: MODEL_OPTIMIZE_PORTS_INVALID
+  bad-schema.yaml: MODEL_UNKNOWN_KIND
+  flow-fanin-plain.yaml: ROUTE_EDGE_OVERLAP
+  flow-opt-ports-plain.yaml: ROUTE_CROSSING_COUNT
+  flow-subflow-cycle.yaml: MODEL_SUBFLOW_CYCLE
+  external/cycle/a.yaml: MODEL_SUBGRAPH_SOURCE_CYCLE
+  external/cycle/b.yaml: MODEL_SUBGRAPH_SOURCE_CYCLE
+  external/source-conflict.yaml: MODEL_SUBGRAPH_SOURCE_CONFLICT
+  external/source-cycle.yaml: MODEL_SUBGRAPH_SOURCE_CYCLE
+  external/source-missing.yaml: MODEL_SUBGRAPH_SOURCE_BAD
+overrides:
+  bad-overrides-diagonal.yaml:
+    base: flow-linear.yaml
+    expect: OVERRIDE_WAYPOINT_NOT_ORTHOGONAL
+  bad-overrides-unknown.yaml:
+    base: flow-linear.yaml
+    expect: OVERRIDE_UNKNOWN_NODE
+  bad-er-overrides-diagonal.yaml:
+    base: er-chen-mn.yaml
+    expect: OVERRIDE_WAYPOINT_NOT_ORTHOGONAL
+  bad-er-overrides-negative.yaml:
+    base: er-chen-mn.yaml
+    expect: LAYOUT_NEGATIVE_COORD
+  er-chen-pin.overrides.yaml:
+    base: er-chen-mn.yaml
+    expect: green
+  er-chen-waypoint.overrides.yaml:
+    base: er-chen-mn.yaml
+    expect: green
+  er-crowsfoot-pin.overrides.yaml:
+    base: er-crowsfoot-label.yaml
+    expect: green
+  flow-bt-linear.overrides.yaml:
+    base: flow-bt-linear.yaml
+    expect: green
+  flow-bt-waypoint.overrides.yaml:
+    base: flow-bt-linear.yaml
+    expect: green
+  flow-bt-waypoint-bad.overrides.yaml:
+    base: flow-bt-linear.yaml
+    expect: OVERRIDE_WAYPOINT_NOT_ORTHOGONAL
+  flow-lanes.overrides.yaml:
+    base: flow-lanes.yaml
+    expect: OVERRIDE_LANE_UNSUPPORTED
+  flow-linear.overrides.yaml:
+    base: flow-linear.yaml
+    expect: green
+  flow-rl-pin.overrides.yaml:
+    base: flow-rl-linear.yaml
+    expect: green
+special:
+  flow-line-jumps.yaml:
+    max_crossings: 1
