@@ -202,7 +202,10 @@ def cmd_render(args) -> int:
                "data": {"check": check, "pages": pages,
                         "page_route": res.get("page_route")},
                "errors": [], "warnings": _page_warnings(res, args)}
-    _emit(payload, args.json, f"OK {out_dir}  {len(pages)} pages")
+    human = f"OK {out_dir}  {len(pages)} pages"
+    if payload["warnings"]:
+        human += "\n" + "\n".join(f"  {w}" for w in payload["warnings"])
+    _emit(payload, args.json, human)
     return EXIT_OK
 
 
