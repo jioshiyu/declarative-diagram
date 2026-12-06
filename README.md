@@ -1,5 +1,7 @@
 # declarative-diagram
 
+English | [简体中文](README.zh-CN.md)
+
 [![ci](https://github.com/jioshiyu/declarative-diagram/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jioshiyu/declarative-diagram/actions/workflows/ci.yml)
 [![pypi](https://img.shields.io/pypi/v/declarative-diagram.svg)](https://pypi.org/project/declarative-diagram/)
 
