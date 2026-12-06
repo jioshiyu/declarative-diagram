@@ -1,5 +1,7 @@
 # declarative-diagram
 
+[![ci](https://github.com/jioshiyu/declarative-diagram/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jioshiyu/declarative-diagram/actions/workflows/ci.yml)
+
 Describe **what the diagram means**, not where the boxes go.
 
 `declarative-diagram` turns a small YAML/JSON model into a deterministic,
