@@ -40,7 +40,7 @@ dev = [
   "pytest>=8",
   "ruff>=0.6",
   # Pinned for byte-level SVG goldens; runtime still supports Pillow>=9.
-  "Pillow==12.1.0",
+  "Pillow==12.3.0",
 ]
 
 [project.scripts]
