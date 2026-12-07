@@ -6,7 +6,7 @@ the IR never stores x/y.
 """
 from . import pageroute, scene
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 from .errors import KitError  # noqa: E402
 from .service import check_path, render_pages_path, render_path, scene_path  # noqa: E402

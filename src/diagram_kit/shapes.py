@@ -23,8 +23,9 @@ def _diamond(w: float, h: float, side: str, off: float) -> tuple[float, float]:
     if side == "top":
         return w * off, h * f / 2.0
     if side == "left":
-        return w * (1.0 - f) / 2.0, h * off
-    return w * (1.0 + f) / 2.0, h * off
+        # 左侧边界的 x 在两端是 w/2、在左顶点是 0；不能反过来。
+        return w * f / 2.0, h * off
+    return w * (1.0 - f / 2.0), h * off
 
 
 def _ellipse(w: float, h: float, side: str, off: float) -> tuple[float, float]:
@@ -58,8 +59,8 @@ def _preparation(w: float, h: float, side: str, off: float) -> tuple[float, floa
     if side in ("top", "bottom"):
         return cut + (w - 2.0 * cut) * off, (0.0 if side == "top" else h)
     if side == "left":
-        return cut * (1.0 - f), h * off
-    return w - cut * (1.0 - f), h * off
+        return cut * f, h * off
+    return w - cut * f, h * off
 
 
 def _document(w: float, h: float, side: str, off: float) -> tuple[float, float]:

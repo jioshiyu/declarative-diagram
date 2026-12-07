@@ -1,6 +1,6 @@
 # Release checklist
 
-> Current release: `0.1.2` (tag `v0.1.2`).
+> Current release: `0.1.3` (tag `v0.1.3`).
 > Install: `pip install declarative-diagram`.
 
 This repository is prepared for a **tag-driven** release. Publishing is done

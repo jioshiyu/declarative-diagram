@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented here.
 
+## [0.1.3] - 2026-12-07
+
+### Fixed
+
+- Decision and preparation left/right port anchors now land on the real shape
+  boundary. At `offset=0.5` they previously returned the shape center, so the
+  target bridge/arrow could be drawn inside the diamond or hexagon and cross
+  its text.
+
 ## [0.1.2] - 2026-12-06
 
 ### Docs
