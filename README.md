@@ -37,6 +37,27 @@ API and IR may still change in minor releases.
 - Multi-page rendering, grouped/swimlane layouts and external subflow files are
   available through the same model; see `docs/` for the full IR.
 
+## When to use it (and when not to)
+
+Use it when the diagram is **generated from a model you already maintain** — an
+architecture doc, a pipeline spec, an ER model in code — and you want the SVG to be
+regenerated in CI, reviewed in git, and kept free of hand-placed coordinates.
+
+Good fits: flowcharts and ER diagrams that change with the codebase; docs-as-code
+pipelines that need a deterministic artifact; models with semantic constraints
+(e.g. "every decision has at least two labelled branches") that a gate can check.
+
+Not the best fit: free-form illustrations, mind maps or anything whose value is in
+hand-tuned visual composition — those are better served by a drawing GUI
+(draw.io, Figma, Excalidraw).
+
+| Option | Strength | Where declarative-diagram differs |
+| --- | --- | --- |
+| Mermaid | Trivial to embed in Markdown/GitHub | Not deterministic across renderers; no build-time geometric gates or orthogonal-routing guarantees |
+| Graphviz / dot | Mature, many layout engines | Model is nodes/edges only (no diagram semantics such as ports or ER cardinality); not orthogonal by default |
+| PlantUML | Broad UML coverage | UML-first, usually rendered by a JVM service; no model-level layout gates |
+| draw.io / Excalidraw | Free-form editing | Manual coordinates; the artifact is not reproducible from a small model |
+
 ## Gallery
 
 | Flowchart | ER (Chen) | OAuth 2.0 |
